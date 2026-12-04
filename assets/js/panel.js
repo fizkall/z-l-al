@@ -245,12 +245,23 @@
     if (isGK()) {
       unsub.push(DB.sub("prizes", {}, function (l) { D.prizes = l.sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); rerender(["odul", "katilimci"]); }, fail));
     }
-    if (isGK() || isKaptan()) unsub.push(DB.sub("roles", isGK() ? {} : { where: [["dept", "==", R().dept]] }, function (l) { D.roles = l; rerender(["yetki"]); }, fail));
+    if (isGK() || isKaptan()) unsub.push(DB.sub("roles", isGK() ? {} : { where: [["dept", "==", R().dept]] }, function (l) { D.roles = l; seedRoles(); rerender(["yetki"]); }, fail));
     if (isGK()) unsub.push(DB.sub("users", {}, function (l) { D.users = l; rerender(["kayitli"]); }, fail));
     if (isGK()) unsub.push(DB.sub("bans", {}, function (l) { D.bans = l; rerender(["kayitli"]); }, fail));
     if (isGK() || isKaptan() || isYetkili()) unsub.push(DB.sub("team", {}, function (l) { D.team = l; rerender(["ekip"]); }, fail));
     if (isSup()) subTrees();
     if (isMedia()) unsub.push(DB.sub("photos", { orderBy: ["at", "desc"], limit: 200 }, function (l) { D.photos = l; rerender(["foto"]); }, fail));
+  }
+
+  /* İlk yetkili listesi (config.js → seedRoles): yalnızca süper yetkili, eksik olanları bir kez ekler */
+  var seeded = false;
+  function seedRoles() {
+    if (seeded || demo || !isSup() || !(C.seedRoles || []).length) return; seeded = true;
+    var have = {}; D.roles.forEach(function (r) { have[lower(r.id)] = 1; });
+    var add = C.seedRoles.filter(function (r) { return !have[lower(r.email)]; });
+    Promise.all(add.map(function (r) {
+      return DB.set("roles", lower(r.email), { role: r.role, dept: r.dept, name: r.name, task: r.task || "", by: me.email, updatedAt: DB.now(), perms: [] }, false);
+    })).then(function () { if (add.length) toast(add.length + " yetkili eklendi (ilk liste)."); }).catch(fail);
   }
 
   /* ======================= GÖRÜNÜMLER ======================= */

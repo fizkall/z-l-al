@@ -65,6 +65,23 @@ window.YY = {
   /* Etkinlik tarihi (iletişim bölümünde görünür) */
   eventDate: "", // DÜZENLE: ör. "13–14 Mart 2027, Cumartesi–Pazar" — boşsa "Yakında açıklanacak"
 
+  /* ---- İlk yetkili listesi ----
+     Süper yetkili (fizkall34en@gmail.com) paneli açtığında, Firestore'da kaydı OLMAYAN
+     kişiler bu listeden otomatik eklenir. Var olan yetkiler değiştirilmez; sonradan
+     düzenleme / silme panelden (Yetkiler) yapılır. */
+  seedRoles: [
+    { email: "helenazra685@gmail.com",      name: "Helen Azra Atalay",     role: "GK",     dept: "Genel Koordinasyon", task: "Genel Koordinatör" },
+    { email: "yagizboyvat01@gmail.com",     name: "Yağız Boyvat",          role: "GK",     dept: "Genel Koordinasyon", task: "Genel Koordinatör" },
+    { email: "6burduf@gmail.com",           name: "Sami Yusuf Aydemir",    role: "KAPTAN", dept: "Akademi" },
+    { email: "niceozcann@gmail.com",        name: "Nice Özcan",            role: "KAPTAN", dept: "Organizasyon" },
+    { email: "selimalptekin3450@gmail.com", name: "Selim Alptekin",        role: "KAPTAN", dept: "Saha & Güvenlik" },
+    { email: "acarzulal0112@gmail.com",     name: "Elif Zülal Acar",       role: "KAPTAN", dept: "Saha & Güvenlik" },
+    { email: "dazai6875@gmail.com",         name: "Hanzade Evcil",         role: "KAPTAN", dept: "Halkla İlişkiler (PR)" },
+    { email: "zeynepkabatas53@icloud.com",  name: "Zeynep Feyza Kabataş",  role: "KAPTAN", dept: "Halkla İlişkiler (PR)" },
+    { email: "aryagunes0@gmail.com",        name: "Arya Güneş",            role: "KAPTAN", dept: "Press" },
+    { email: "laraguler15@gmail.com",       name: "Lara Güler",            role: "KAPTAN", dept: "Press" }
+  ],
+
   /* ---- Yetki yapısı ---- */
   roles: {
     GK: "Genel Koordinasyon",
