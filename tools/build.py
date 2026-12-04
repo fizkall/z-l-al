@@ -435,6 +435,7 @@ panel_html = head("panel.html", f"Yetkili Paneli · {NAME}", "Zül Yükseliş Ç
 <script src="assets/js/apps.js"></script>
 <script src="assets/js/paneldb.js"></script>
 <script src="assets/js/panelseed.js"></script>
+<script src="assets/js/egitim.js"></script>
 <script src="assets/js/panel.js"></script>
 </body>
 </html>

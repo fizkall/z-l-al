@@ -63,9 +63,10 @@
     { id: "foto", label: "Fotoğraflar", ok: isMedia },
     { id: "agac", label: "Noel Ağacı", ok: isSup },
     { id: "veri", label: "Ziyaretçiler", ok: isGK },
-    { id: "mail", label: "Mail", ok: function () { return isGK() || ((isKaptan() || isYetkili()) && R().dept === "Organizasyon"); } },
+    { id: "mail", label: "Mail", ok: function () { return isGK() || ((isKaptan() || isYetkili()) && (R().dept === "Organizasyon" || R().dept === "Finans")); } },
     { id: "yetki", label: "Yetkiler", ok: function () { return isGK() || isKaptan(); } },
-    { id: "ayar", label: "Ayarlar", ok: isGK }
+    { id: "ayar", label: "Ayarlar", ok: isGK },
+    { id: "egitim", label: "Eğitim", ok: function () { return !!window.YYEgitim && YYEgitim.visible(egCtx()).length > 0; } }
   ];
 
   /* ---------------- Hesaplamalar ---------------- */
@@ -121,14 +122,15 @@
     veri: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     yetki: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     ayar: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    egitim: '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
     menu: '<path d="M3 12h18M3 6h18M3 18h18"/>'
   };
   var TINT = { ozet: "blue", basvuru: "red", kayitli: "teal", katilimci: "green", giris: "amber", ikram: "orange", telsiz: "purple", bildirim: "pink", odul: "amber",
-    ekip: "blue", foto: "pink", agac: "green", mail: "teal", veri: "purple", yetki: "red", ayar: "gray", menu: "gray" };
+    ekip: "blue", foto: "pink", agac: "green", mail: "teal", veri: "purple", yetki: "red", ayar: "gray", egitim: "amber", menu: "gray" };
   var SUB = { ozet: "Genel durum ve sayılar", basvuru: "Gelen başvuruları değerlendir", kayitli: "Siteye kayıtlı hesaplar, ban", katilimci: "Kodlar, yoklama, materyal",
     giris: "Kod okut, içeridekiler", ikram: "Su ve yemek dağıtımı", telsiz: "Güvenlik ekibi mesajları", bildirim: "Sahadan olay ve talepler",
     odul: "Çekiliş ve ödül dağıtımı", ekip: "Görevler ve takvim", foto: "Etkinlik fotoğrafları", agac: "Ağaçlar ve gelen mesajlar",
-    mail: "zulcal27@gmail.com kutusu", veri: "Kaç kişi girdi, nereden, hangi ilden", yetki: "Rol ve departman yetkileri", ayar: "Başvuru açma/kapama, sıfırlama" };
+    mail: "zulcal27@gmail.com kutusu", veri: "Kaç kişi girdi, nereden, hangi ilden", yetki: "Rol ve departman yetkileri", ayar: "Başvuru açma/kapama, sıfırlama", egitim: "Site nasıl kullanılır · rehberler" };
   function ico(id, cls) { return '<span class="pv-ico t-' + (TINT[id] || "gray") + (cls ? " " + cls : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + (ICO[id] || ICO.menu) + '</svg></span>'; }
   var TABS_OK = [];
   function navIds() {
@@ -252,6 +254,13 @@
 
   /* ======================= GÖRÜNÜMLER ======================= */
   var VIEWS = {};
+
+  /* ---------- Eğitim (assets/js/egitim.js) ---------- */
+  function egCtx() {
+    return { gk: isGK(), kaptan: isKaptan(), yetkili: isYetkili(), dept: R().dept || "", open: function (id) { open(id); },
+      can: function (id) { return TABS_OK.some(function (t) { return t.id === id; }); } };
+  }
+  VIEWS.egitim = function (el) { YYEgitim.render(el, egCtx()); };
 
   /* ---------- Özet ---------- */
   VIEWS.ozet = function (el) {
@@ -599,6 +608,16 @@
     subject: "Zül Yükseliş Çalıştayı · Ekibimize hoş geldin!",
     text: "Merhaba,\n\nEkip başvurunu değerlendirdik ve seni Zül Yükseliş Çalıştayı ekibinde görmekten mutluluk duyacağımızı bildirmek isteriz.\n\n" +
       "Görev dağılımı ve ilk toplantı bilgileri kısa süre içinde departman başkanın tarafından iletilecek.\n\nSevgiler,\nZül Yükseliş Çalıştayı Düzenleme Kurulu"
+  }, {
+    id: "sponsor", name: "Sponsorluk / destek talebi (Finans)", attach: [],
+    subject: "Zül Yükseliş Çalıştayı · Sponsorluk ve Destek Talebi",
+    text: "Sayın Yetkili,\n\n" +
+      "Bizler, geleneksel çalıştay anlayışını postmodern bir yaklaşımla yeniden yorumlayan Zül Yükseliş Çalıştayı Finans Ekibi olarak sizlere ulaşmaktayız.\n\n" +
+      "Gençlerin eğlenerek öğrendiği, sosyal bağlar kurduğu ve özgürce düşündüğü yeni nesil bir çalıştay düzenliyoruz. Bu yolda [Kurum adı] ile birlikte olmayı çok isteriz.\n\n" +
+      "Talep ettiğimiz destek: [destek türü — ör. ikram, basılı materyal, ödül].\n" +
+      "Karşılığında sunabileceklerimiz: [görünürlük karşılığı — ör. sitede ve afişlerde logo, sosyal medya paylaşımı, etkinlik alanında stant].\n\n" +
+      "Uygun görmeniz hâlinde ayrıntıları konuşabileceğimiz kısa bir görüşme rica ederiz.\n\n" +
+      "İlginiz için teşekkür ederiz.\n\nSaygılarımızla,\n\nZül Yükseliş Çalıştayı Finans Ekibi\nInstagram: @zulcal27"
   }];
   var ATTACH_NAME = {};
   function mailDate(iso) { var d = new Date(iso); return isNaN(d) ? "" : dt(d.getTime()); }
@@ -606,7 +625,7 @@
     if (!MS.list && !MS.busy && !MS.err) { setTimeout(mailLoad, 0); }
     var head = '<div class="mx-top p-keep"><div class="mx-tabs"><button class="' + (MS.box === "inbox" ? "on" : "") + '" data-box="inbox">Gelen</button><button class="' + (MS.box === "sent" ? "on" : "") + '" data-box="sent">Gönderilen</button></div>' +
       '<div class="mx-acts"><button class="btn sm ghost" id="mx-ref">Yenile</button><button class="btn sm" id="mx-new">Yeni mail</button></div></div>' +
-      '<p class="muted mx-who">zulcal27@gmail.com · GK ve Organizasyon ekibi görür.</p>';
+      '<p class="muted mx-who">zulcal27@gmail.com · GK, Organizasyon ve Finans ekipleri görür.</p>';
     var body = "";
     if (MS.compose) {
       var c = MS.compose;
