@@ -1394,3 +1394,14 @@ html,body{overflow-x:clip}
 @media (max-width:620px){.page-home .dept-grid{grid-template-columns:1fr 1fr;gap:12px}.page-home .dept{padding:14px}.page-home .dept h3{font-size:1.12rem}.page-home .dept p{font-size:.8rem}}
 .page-home .recruit-title{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05}
 .page-home .recruit-title .script{font-size:1em;transform:none;line-height:1}
+
+/* ZÜL v3 — gerçek logo + ev arka planı */
+.bg{background:#61cbf5}
+.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 70%}
+.bg-fog{background:linear-gradient(to bottom,rgba(97,203,245,.15),rgba(97,203,245,0) 40%);opacity:1}
+.top .brand img,.foot-brand .brand img{width:auto;height:40px;border-radius:0;box-shadow:none}
+.foot-brand .brand img{height:52px}
+.z-hero .z-logo{width:min(560px,90vw);height:auto;filter:drop-shadow(0 10px 0 rgba(10,36,64,.25)) drop-shadow(0 20px 30px rgba(0,0,0,.25))}
+.loader-mark{background-image:url(../img/logo-400-v2.webp)}
+.c-map.empty img{width:150px;height:auto;border-radius:0}
+.z-hero .z-logo{width:min(460px,90vw,46vh)}

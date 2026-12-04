@@ -60,7 +60,7 @@ def header(root="", active=""):
     return f"""<a class="skip" href="#main">İçeriğe geç</a>
 <div class="loader" aria-hidden="true"><div><div class="loader-mark"></div><p>yükleniyor</p></div></div>
 <header class="top">
-  <a class="brand" href="{root}index.html" aria-label="{NAME} ana sayfa"><img src="{root}assets/img/logo-400-v2.webp" alt="" width="34" height="34">zülçal'27</a>
+  <a class="brand" href="{root}index.html" aria-label="{NAME} ana sayfa"><img src="{root}assets/img/logo-zul.webp" alt="" width="56" height="40">zülçal'27</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menü</button>
   <nav class="nav" id="site-nav" aria-label="Ana menü">
     <a href="{root}index.html#vizyon" data-track="nav_vizyon">Vizyon & Misyon</a>
@@ -78,7 +78,7 @@ def footer(root=""):
     return f"""<footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="brand" href="{root}index.html"><img src="{root}assets/img/logo-400-v2.webp" alt="" width="46" height="46" loading="lazy"><span>Zül Yükseliş<br><em>Çalıştayı'27</em></span></a>
+      <a class="brand" href="{root}index.html"><img src="{root}assets/img/logo-zul.webp" alt="" width="70" height="50" loading="lazy"><span>Zül Yükseliş<br><em>Çalıştayı'27</em></span></a>
       <p>Geleneksel çalıştay anlayışını postmodern bir yaklaşımla yeniden yorumluyoruz. Yeni nesil bir çalıştay kültürü.</p>
     </div>
     <nav aria-label="Keşfet"><h3>Keşfet</h3>
@@ -117,7 +117,7 @@ index_body = f"""<main id="main">
 <section class="hero z-hero" aria-labelledby="hero-title">
   <div class="z-hero-in">
     <div class="status-pill"><i></i> Ekip başvuruları açık</div>
-    <img class="z-logo" src="assets/img/logo.png" alt="Zül Yükseliş Çalıştayı logosu: sarı-turuncu daire içinde kırmızı Yükseliş, zül ve Çalıştayı yazısı" width="800" height="800" fetchpriority="high">
+    <img class="z-logo" src="assets/img/logo-zul.webp" alt="Zül Yükseliş Çalıştayı logosu: turuncu-sarı oval içinde Yükseliş, zül, Çalıştayı yazısı" width="800" height="567" fetchpriority="high">
     <h1 id="hero-title" class="z-title">Geliyoruz!</h1>
     <p class="z-sub">Yeni nesil bir çalıştay kültürü · <b>2027</b></p>
     <div class="cta-row">

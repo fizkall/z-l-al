@@ -20,29 +20,8 @@
     if ($(".bg")) return;
     var bg = document.createElement("div");
     bg.className = "bg"; bg.setAttribute("aria-hidden", "true");
-    bg.innerHTML =
-      '<svg class="bg-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs><linearGradient id="zsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3ec"/><stop offset=".55" stop-color="#53c4f7"/><stop offset="1" stop-color="#a9e4ff"/></linearGradient>' +
-      '<radialGradient id="zsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="zrock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe7ef"/><stop offset="1" stop-color="#9fb0c2"/></linearGradient>' +
-      '<linearGradient id="zgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#3f9e2b"/></linearGradient>' +
-      '<linearGradient id="zgrass2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fbf3f"/><stop offset="1" stop-color="#2f7d22"/></linearGradient></defs>' +
-      '<rect width="1600" height="1000" fill="url(#zsky)"/>' +
-      '<circle cx="1260" cy="190" r="260" fill="url(#zsun)"/>' +
-      '<g class="bg-clouds c1">' + cloud(180, 150, 1.0) + cloud(820, 90, .7) + cloud(1480, 160, .85) + '</g>' +
-      /* iki yanda zirveler: orta açık gökyüzü kalsın */
-      '<g stroke="#4f6580" stroke-width="5" stroke-linejoin="round">' +
-      '<path d="M-80 1000 L250 380 Q280 330 310 380 L620 1000 Z" fill="url(#zrock)"/>' +
-      '<path d="M190 492 L250 380 Q280 330 310 380 L372 492 L340 470 L312 510 L284 472 L256 516 L226 474 Z" fill="#fff"/>' +
-      '<path d="M1000 1000 L1310 330 Q1340 275 1370 330 L1700 1000 Z" fill="url(#zrock)"/>' +
-      '<path d="M1248 462 L1310 330 Q1340 275 1370 330 L1434 462 L1402 438 L1372 482 L1344 444 L1314 490 L1284 446 Z" fill="#fff"/></g>' +
-      '<path d="M1340 280 L1340 200" stroke="#6b4a2b" stroke-width="6" stroke-linecap="round"/><path d="M1342 202 L1404 218 L1342 236 Z" fill="#e8231b" stroke="#9e140f" stroke-width="3" stroke-linejoin="round"/>' +
-      '<g class="bg-clouds c2">' + cloud(470, 560, .9) + cloud(1150, 600, 1.1) + '</g>' +
-      /* çimen tepeler */
-      '<path d="M0 820 Q260 700 560 790 T1100 770 T1600 740 L1600 1000 L0 1000 Z" fill="url(#zgrass)" stroke="#2f7d22" stroke-width="5"/>' +
-      '<path d="M0 900 Q360 820 760 890 T1600 860 L1600 1000 L0 1000 Z" fill="url(#zgrass2)" stroke="#256b1a" stroke-width="5"/>' +
-      '<g fill="#2f7d22">' + [120, 300, 480, 1180, 1390, 1530].map(function (x, i) { var y = 900 + (i % 3) * 18; return '<path d="M' + x + ' ' + y + ' l6 -18 l6 18 l6 -14 l6 14 Z"/>'; }).join("") + '</g>' +
-      '</svg><div class="bg-fog"></div>';
+    var root = document.documentElement.getAttribute("data-root") || "";
+    bg.innerHTML = '<img class="bg-photo" src="' + root + 'assets/img/bg-ev.webp" alt="" decoding="async"><div class="bg-fog"></div>';
     document.body.insertBefore(bg, document.body.firstChild);
   }
 
@@ -151,7 +130,7 @@
         '<a class="btn sm open" href="https://www.google.com/maps/search/?api=1&query=' + u + '" target="_blank" rel="noopener">Haritalar\'da aç ↗</a>';
     } else {
       map.classList.add("empty");
-      map.innerHTML = '<div><img src="assets/img/logo-400-v2.webp" alt="" loading="lazy"><p>Mekân zirvenin ardında.</p><small>Adres yakında burada olacak.</small></div>';
+      map.innerHTML = '<div><img src="assets/img/logo-zul.webp" alt="" loading="lazy"><p>Mekân çok yakında belli olacak.</p><small>Adres yakında burada olacak.</small></div>';
     }
   }
 
