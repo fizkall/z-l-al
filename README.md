@@ -3,7 +3,7 @@
 YVYÇAL'27 sitesinin altyapısıyla kuruldu: aynı modüller (ekip/moderatör/AKAS/delege başvuruları, dijital kimlik, 8 haneli görsel kod, yetkili paneli, saha işlemleri, fotoğraflar + yüz eşleştirme, ekip & takvim, Noel Ağacı, mail kutusu, ziyaret istatistikleri, PWA). Tema Zül'e göre: gökyüzü, karlı zirve, tahta tabelalar, Baloo 2 + Nunito. Oyun bölümü çıkarıldı.
 
 ## Yayına almadan önce (DÜZENLE)
-1. **Yeni Firebase projesi aç** (YVYÇAL projesini kullanma). Authentication → Google + E-posta/Şifre, Firestore'u aç. Web uygulamasının `firebaseConfig` değerlerini `assets/js/config.js → auth.firebase` içine yapıştır. Boşken site önizleme modunda çalışır.
+1. **Firebase:** proje `zulcal-91078`, ayarlar `config.js`'e işlendi. Console'da Authentication → Google + E-posta/Şifre ve Firestore açık olmalı; Authentication → Settings → Authorized domains'e sitenin alan adını (ör. `zulcal27.vercel.app`) ekle.
 2. `firestore.rules` dosyasının tamamını yeni projenin Firestore → Rules kısmına yapıştırıp **Publish** et.
 3. **Komiteler:** `config.js → committees` şu an YER TUTUCU. Gerçek komiteleri yazınca `defaults.showCommittees: true` ve `defaults.apps.moderator/akas: true` yap (ya da panel → Ayarlar'dan aç).
 4. **Alan adı:** varsayılan `zulcal27.vercel.app`. Başka alan adı bağlarsan `config.js → siteUrl` ve `tools/build.py → SITE` değiştir, sonra `python3 tools/build.py`.

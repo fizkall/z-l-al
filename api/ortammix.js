@@ -13,7 +13,7 @@
  */
 const crypto = require("crypto");
 
-const PROJECT = process.env.FIREBASE_PROJECT_ID || "zulcal27"; // DÜZENLE: Zül Firebase proje kimliği
+const PROJECT = process.env.FIREBASE_PROJECT_ID || "zulcal-91078"; // DÜZENLE: Zül Firebase proje kimliği
 const FS = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/";
 const OMX = "https://ortammix.com/api/v1/integrations/";
 const TYPES = ["moderator", "akas", "delege", "ekip"];

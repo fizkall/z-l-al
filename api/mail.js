@@ -16,8 +16,8 @@ const { ImapFlow } = require("imapflow");
 const { simpleParser } = require("mailparser");
 const nodemailer = require("nodemailer");
 
-const API_KEY = process.env.FIREBASE_API_KEY || ""; // Firebase web anahtarı (zaten herkese açık)
-const PROJECT = process.env.FIREBASE_PROJECT_ID || "zulcal27"; // DÜZENLE: Zül Firebase proje kimliği
+const API_KEY = process.env.FIREBASE_API_KEY || "AIzaSyDm3_usFveVpxXuyLrfpRiq8nqo2IHWzHw"; // Firebase web anahtarı (zaten herkese açık)
+const PROJECT = process.env.FIREBASE_PROJECT_ID || "zulcal-91078"; // DÜZENLE: Zül Firebase proje kimliği
 const SUPERS = ["fizkall34en@gmail.com"];
 
 async function whoIs(token) {

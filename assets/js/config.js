@@ -22,15 +22,13 @@ window.YY = {
     required: true,
     requireEmailVerification: true, // e-posta/şifre ile kayıt olanlar e-postasını doğrulamadan başvuramaz
     firebase: {
-      /* DÜZENLE: Zül için AYRI bir Firebase projesi aç (yvycal projesini kullanma) ve web
-         uygulamasının firebaseConfig değerlerini buraya yapıştır. Boşken site ÖNİZLEME modunda çalışır. */
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: "",
-      measurementId: ""
+      apiKey: "AIzaSyDm3_usFveVpxXuyLrfpRiq8nqo2IHWzHw",
+      authDomain: "zulcal-91078.firebaseapp.com",
+      projectId: "zulcal-91078",
+      storageBucket: "zulcal-91078.firebasestorage.app",
+      messagingSenderId: "257902358147",
+      appId: "1:257902358147:web:094c89005c3919aa6035b6",
+      measurementId: "G-EZE6Z04XYT"
     },
     /* Yetkili paneli (panel.html) yalnızca Google ile açılır.
        superAdmins: her zaman Genel Koordinasyon (GK) yetkisine sahip hesaplar.
@@ -41,7 +39,7 @@ window.YY = {
 
   /* ---- Analytics (yalnızca çerez onayı verilirse yüklenir) ---- */
   analytics: {
-    ga4: "" // Firebase/Google Analytics ölçüm kimliği
+    ga4: "G-EZE6Z04XYT" // Firebase/Google Analytics ölçüm kimliği
   },
 
   /* ---- İletişim (site altbilgisi, iletişim bölümü, gizlilik metni) ---- */
