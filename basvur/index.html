@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekip Başvurusu · ZÜLÇAL'27</title>
+<meta name="description" content="Zül Yükseliş Çalıştayı 2027 ekip başvurusu.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ekip başvurularımız açıldı · ZÜLÇAL'27">
+<meta property="og:description" content="Akademi'den sahaya, departmanını seç ve ekibimize katıl.">
+<meta property="og:image" content="https://zulcal27.vercel.app/og-image.jpg?v=2">
+<link rel="icon" href="/favicon.ico?v=2">
+<!-- Instagram / TikTok vb. uygulama içi tarayıcıdan gelenleri gerçek tarayıcıya (Chrome / Safari) aktarır,
+     böylece Google ile giriş sorunsuz çalışır. Normal tarayıcıda doğrudan başvuru formuna gider. -->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 22px;
+    background:#050505;color:#f3e6c8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+  img{width:96px;height:96px;border-radius:50%}
+  h1{margin:0;font-family:Georgia,serif;font-weight:500;font-size:1.7rem}
+  p{margin:0;max-width:26em;line-height:1.55;color:rgba(243,230,200,.8)}
+  .btn{display:inline-block;padding:15px 26px;border-radius:999px;background:#d91b14;color:#fff;text-decoration:none;font-weight:700;font-size:1rem}
+  .ghost{background:transparent;border:1px solid rgba(243,230,200,.35);color:#f3e6c8;font-weight:600;font-size:.9rem;padding:11px 20px}
+  .steps{display:none;border:1px solid rgba(243,230,200,.2);border-radius:14px;padding:14px 16px;font-size:.92rem}
+  .steps b{color:#fff}
+</style>
+</head>
+<body>
+<img src="/assets/img/logo-400-v2.webp" alt="">
+<h1>Ekip başvurusu</h1>
+<p id="msg">Başvuru formu açılıyor…</p>
+<a class="btn" id="open" href="https://zulcal27.vercel.app/ekip-basvuru.html">Tarayıcıda aç →</a>
+<p class="steps" id="steps">Açılmadıysa: sağ üstteki <b>•••</b> menüsüne dokun ve <b>“Tarayıcıda aç”</b> / <b>“Dış tarayıcıda aç”</b> seç.</p>
+<a class="btn ghost" id="here" href="/ekip-basvuru.html">Burada devam et</a>
+<script>
+(function () {
+  var HOST = "zulcal27.vercel.app", PATH = "/ekip-basvuru.html" + (location.search || ""), URL = "https://" + HOST + PATH;
+  var ua = navigator.userAgent || "";
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance|Snapchat|Twitter|LinkedInApp|Line\//i.test(ua);
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var escape = android
+    ? "intent://" + HOST + PATH + "#Intent;scheme=https;S.browser_fallback_url=" + encodeURIComponent(URL) + ";end"
+    : "x-safari-https://" + HOST + PATH;
+  var open = document.getElementById("open");
+  if (!inApp) { location.replace(PATH); return; }
+  open.href = escape;
+  document.getElementById("msg").textContent = "Google ile giriş yapabilmen için form tarayıcında (" + (android ? "Chrome" : "Safari") + ") açılıyor.";
+  setTimeout(function () { location.href = escape; }, 150);
+  setTimeout(function () { document.getElementById("steps").style.display = "block"; }, 1800);
+})();
+</script>
+</body>
+</html>

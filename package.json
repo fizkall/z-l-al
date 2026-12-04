@@ -1,0 +1,11 @@
+{
+  "name": "zulcal-site",
+  "private": true,
+  "description": "Statik site + Vercel sunucu fonksiyonları (api/)",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
+    "nodemailer": "^10.6.3"
+  }
+}

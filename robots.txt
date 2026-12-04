@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /tesekkurler.html
+Disallow: /404.html
+Disallow: /admin.html
+Disallow: /panel.html
+Disallow: /kimlik.html
+Disallow: /basvur/
+
+Sitemap: https://zulcal27.vercel.app/sitemap.xml

@@ -1,0 +1,82 @@
+{
+  "id": "/",
+  "name": "Zül Yükseliş Çalıştayı 2027",
+  "short_name": "ZÜLÇAL'27",
+  "description": "Zül Yükseliş Çalıştayı 2027: başvurular, dijital kimlik, Zül kod ve saha paneli.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#0a2440",
+  "theme_color": "#0a2440",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "events"
+  ],
+  "icons": [
+    {
+      "src": "/assets/img/icon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-maskable-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/img/icon-maskable-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Moderatör Başvurusu",
+      "short_name": "Moderatör",
+      "url": "/moderator.html?source=app",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192-v2.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Dijital Kimliğim",
+      "short_name": "Kimliğim",
+      "url": "/kimlik.html?source=app",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192-v2.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Yetkili Paneli",
+      "short_name": "Panel",
+      "url": "/panel.html?source=app",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192-v2.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
