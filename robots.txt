@@ -7,4 +7,4 @@ Disallow: /panel.html
 Disallow: /kimlik.html
 Disallow: /basvur/
 
-Sitemap: https://zulcal27.vercel.app/sitemap.xml
+Sitemap: https://www.zulcal.online/sitemap.xml

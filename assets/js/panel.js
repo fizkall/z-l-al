@@ -174,7 +174,7 @@
         return '<button class="pv-row" data-go="' + t.id + '">' + ico(t.id) + '<span class="pv-txt"><b>' + esc(t.label) + '</b><small>' + esc(SUB[t.id] || "") + '</small></span>' +
           '<span class="p-badge" data-badge="' + t.id + '" hidden></span><svg class="pv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
       }).join("") + '</div>' +
-      '<p class="pv-foot"><a href="index.html">← Siteye dön</a> · zulcal27.vercel.app</p>';
+      '<p class="pv-foot"><a href="index.html">← Siteye dön</a> · zulcal.online</p>';
     $$(".pv-row", el).forEach(function (b) { b.onclick = function () { open(b.getAttribute("data-go")); }; });
     $("#p-out", el).onclick = function () { if (demo) { location.href = "index.html"; return; } F.au.signOut(F.auth).then(function () { location.reload(); }); };
     restoreBadges();

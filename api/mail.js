@@ -104,13 +104,13 @@ async function readMail(which, uid) {
 /* ---------- ZÜLÇAL'27 kurumsal HTML mail şablonu ----------
  * Siyah zemin, krem yazı, kırmızı vurgu; tablo düzeni ve satır içi stiller (Gmail, Outlook, iOS Mail uyumlu).
  * Panelde yazılan düz metin otomatik biçimlenir: boş satır = paragraf, "• " / "- " = liste, "> " = alıntı. */
-const SITE = "https://zulcal27.vercel.app";
+const SITE = "https://www.zulcal.online";
 const C = { bg: "#050505", card: "#0f0e0d", line: "#2a2621", cream: "#f3e6c8", mute: "#a99f8c", red: "#d91b14" };
 const escH = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function linkify(t) {
   return escH(t).replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" style="color:' + C.cream + ';text-decoration:underline">$1</a>')
     .replace(/\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g, '<a href="mailto:$1" style="color:' + C.cream + ';text-decoration:underline">$1</a>')
-    .replace(/(^|[\s(])((?:www\.)?zulcal27\.vercel\.app)(\/[\w\-./#?=%&]*[\w/])?(?![\w@])/g, (m0, pre, host, path) => pre + '<a href="' + SITE + escH(path || "") + '" style="color:' + C.cream + ';text-decoration:underline">' + host + (path || "") + "</a>");
+    .replace(/(^|[\s(])((?:www\.)?zulcal\.online)(\/[\w\-./#?=%&]*[\w/])?(?![\w@])/g, (m0, pre, host, path) => pre + '<a href="' + SITE + escH(path || "") + '" style="color:' + C.cream + ';text-decoration:underline">' + host + (path || "") + "</a>");
 }
 function bodyHtml(text) {
   const P = 'margin:0 0 16px;font:16px/1.7 Georgia,\'Times New Roman\',serif;color:' + C.cream;
@@ -150,14 +150,14 @@ function mailHtml(subject, text, opts) {
     bodyHtml(text) +
     (attach ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:8px 0 6px">' + attach + "</table>" : "") +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 4px"><tr><td bgcolor="' + C.red + '" style="border-radius:999px;background:' + C.red + '">' +
-    '<a href="' + escH(o.cta && o.cta.url || SITE) + '" style="display:inline-block;padding:14px 28px;font:600 15px/1 Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:999px">' + escH(o.cta && o.cta.label || "zulcal27.vercel.app'u ziyaret et →") + '</a></td></tr></table>' +
+    '<a href="' + escH(o.cta && o.cta.url || SITE) + '" style="display:inline-block;padding:14px 28px;font:600 15px/1 Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:999px">' + escH(o.cta && o.cta.label || "zulcal.online'u ziyaret et →") + '</a></td></tr></table>' +
     "</td></tr>" +
     // alt bilgi
     '<tr><td align="center" style="padding:26px 16px 8px;font:12px/1.7 Arial,sans-serif;color:' + C.mute + '">' +
     '<div style="font:italic 18px/1.2 Georgia,serif;color:' + C.red + ';margin-bottom:10px">Zıtlıkların uyumu</div>' +
     'Bu e-posta Zül Yükseliş Çalıştayı Organizasyon Ekibi tarafından gönderilmiştir.<br>' +
     (o.footNote ? escH(o.footNote) + '<br>' : '') +
-    '<a href="' + SITE + '" style="color:' + C.cream + ';text-decoration:none">zulcal27.vercel.app</a> &nbsp;·&nbsp; ' +
+    '<a href="' + SITE + '" style="color:' + C.cream + ';text-decoration:none">zulcal.online</a> &nbsp;·&nbsp; ' +
     '<a href="https://instagram.com/zulcal27" style="color:' + C.cream + ';text-decoration:none">@zulcal27</a> &nbsp;·&nbsp; ' +
     '<a href="mailto:zulcal27@gmail.com" style="color:' + C.cream + ';text-decoration:none">zulcal27@gmail.com</a>' +
     '<div style="margin-top:12px;color:#6d665a">© 2026 ZÜLÇAL\'27</div></td></tr>' +
@@ -276,7 +276,7 @@ async function bulk(b, token, sender, origin) {
   const want = Array.isArray(b.attach) ? b.attach.filter((k) => ATTACH[k]).slice(0, 3) : [];
   const attachments = [];
   for (const k of want) { const a = ATTACH[k], r = await fetch(origin + a.path); if (!r.ok) { const e = new Error("ATTACH_FAILED"); e.http = 502; throw e; } attachments.push({ filename: a.filename, content: Buffer.from(await r.arrayBuffer()), contentType: a.contentType }); }
-  const html = mailHtml(subject, text, { attachNames: want.map((k) => ATTACH[k].filename), footNote: "Bu e-postayı zulcal27.vercel.app'a kayıtlı olduğun için aldın.", cta: safeCta(b.cta) });
+  const html = mailHtml(subject, text, { attachNames: want.map((k) => ATTACH[k].filename), footNote: "Bu e-postayı zulcal.online'a kayıtlı olduğun için aldın.", cta: safeCta(b.cta) });
   const tx = nodemailer.createTransport({ host: process.env.MAIL_SMTP_HOST || "smtp.hostinger.com", port: 465, secure: true, pool: true, maxConnections: 2,
     auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS } });
   const from = { name: "Zül Yükseliş Çalıştayı", address: process.env.MAIL_USER };
@@ -315,13 +315,13 @@ module.exports = async (req, res) => {
     }
     if (b.action === "bulk") {
       if (!SUPERS.includes(email)) { res.status(403).json({ code: "SUPER_ONLY" }); return; }
-      const host = String(req.headers["x-forwarded-host"] || req.headers.host || "zulcal27.vercel.app");
-      const origin = /\.vercel\.app$/.test(host) ? "https://" + host : "https://zulcal27.vercel.app";
+      const host = String(req.headers["x-forwarded-host"] || req.headers.host || "zulcal.online");
+      const origin = /\.vercel\.app$/.test(host) ? "https://" + host : "https://www.zulcal.online";
       res.status(200).json(await bulk(b, token, email, origin)); return;
     }
     if (b.action === "send") {
-      const host = String(req.headers["x-forwarded-host"] || req.headers.host || "zulcal27.vercel.app");
-      const origin = /\.vercel\.app$/.test(host) ? "https://" + host : "https://zulcal27.vercel.app";
+      const host = String(req.headers["x-forwarded-host"] || req.headers.host || "zulcal.online");
+      const origin = /\.vercel\.app$/.test(host) ? "https://" + host : "https://www.zulcal.online";
       res.status(200).json(await sendMail(b, email, origin)); return;
     }
     res.status(400).json({ code: "BAD_ACTION" });
