@@ -1435,3 +1435,8 @@ html,body{overflow-x:clip}
 .soon{background:#fff;color:#0a2440;border:3px solid #0a2440;box-shadow:4px 4px 0 #0a2440}
 .soon .script{color:var(--red)}
 .soon b{color:#0a2440}.soon span{color:#2b4a70}
+.mx-style{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:4px 0 12px}
+.mx-style>span{width:100%;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.mx-style button{flex:1 1 150px;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:2px solid var(--line-2);background:transparent;color:var(--paper);cursor:pointer;font-family:var(--sans)}
+.mx-style button b{font-size:.95rem}.mx-style button small{font-size:.74rem;color:var(--mist)}
+.mx-style button.on{border-color:var(--yellow);background:rgba(255,201,40,.12)}

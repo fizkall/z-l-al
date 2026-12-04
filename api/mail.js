@@ -138,6 +138,7 @@ function bodyHtml(text) {
   }).join("");
 }
 function mailHtml(subject, text, opts) {
+  if (opts && opts.style === "resmi") return formalHtml(subject, text, opts);
   const o = opts || {}, title = escH(subject || "Zül Yükseliş Çalıştayı");
   const head = escH(String(subject || "Zül Yükseliş Çalıştayı").replace(/^Zül Yükseliş Çalıştayı\s*[·\-–|:]\s*/, ""));
   const pre = escH(String(text).replace(/\s+/g, " ").slice(0, 120));
@@ -179,6 +180,57 @@ function mailHtml(subject, text, opts) {
     "</table></body></html>";
 }
 
+/* ---------- RESMİ mail: kurumlara, okullara, sponsorlara ----------
+ * Antetli kâğıt düzeni: beyaz sayfa, ince kırmızı-sarı üst çizgi, küçük logo, serif metin,
+ * şerit/çizgi film öğesi yok. Buton yerine sade bağlantı; altta kurumsal iletişim bloğu. */
+function formalHtml(subject, text, opts) {
+  const o = opts || {}, title = escH(subject || "Zül Yükseliş Çalıştayı");
+  const pre = escH(String(text).replace(/\s+/g, " ").slice(0, 120));
+  const SERIF = "Georgia,'Times New Roman',Times,serif", SANS = "Arial,Helvetica,sans-serif";
+  const ink = "#1c2430", soft = "#5b6573", rule = "#e3e6eb";
+  const fixLinks = (h) => h.replace(/color:#e8231b;text-decoration:underline;font-weight:700/g, "color:" + ink + ";text-decoration:underline");
+  const body = fixLinks(bodyHtml(text))
+    .replace(/font:16px\/1\.7 [^;]+;color:#0a2440/g, "font:15px/1.75 " + SERIF + ";color:" + ink)
+    .replace(/font:15px\/1\.5 [^;]+;color:#0a2440/g, "font:15px/1.6 " + SERIF + ";color:" + ink)
+    .replace(/border-bottom:2px dashed #d6e6f5/g, "border-bottom:1px solid " + rule)
+    .replace(/color:#e8231b;font:15px\/1\.5 [^"]+">✦/g, "color:" + soft + ";font:15px/1.5 " + SERIF + '">–')
+    .replace(/border-left:4px solid #ffc928;background:#fff6dc;border-radius:0 12px 12px 0/g, "border-left:2px solid " + rule + ";background:#ffffff");
+  const attach = (o.attachNames || []).map((n) => '<tr><td style="padding:8px 0;border-top:1px solid ' + rule + ';font:13px/1.4 ' + SANS + ';color:' + ink + '">Ek: ' + escH(n) + '</td></tr>').join("");
+  const link = o.cta && o.cta.url ? '<p style="margin:18px 0 0;font:14px/1.6 ' + SANS + ';color:' + soft + '">' + escH(String(o.cta.label || "").replace(/\s*→\s*$/, "")) + ': <a href="' + escH(o.cta.url) + '" style="color:' + ink + '">' + escH(o.cta.url.replace(/^https?:\/\//, "")) + '</a></p>' : "";
+  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>' + title + '</title>' +
+    '<style>:root{color-scheme:light only}@media (max-width:620px){.fp{padding:28px 22px!important}}</style></head>' +
+    '<body style="margin:0;padding:0;background:#f2f4f7" bgcolor="#f2f4f7">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f4f7"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="620" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:620px;background:#ffffff;border:1px solid ' + rule + '" bgcolor="#ffffff">' +
+    // antet çizgisi
+    '<tr><td style="font-size:0;line-height:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td height="5" bgcolor="#e8231b" style="background:#e8231b;height:5px;width:70%"></td><td height="5" bgcolor="#ffc928" style="background:#ffc928;height:5px"></td></tr></table></td></tr>' +
+    // antet
+    '<tr><td class="fp" style="padding:26px 40px 18px;border-bottom:1px solid ' + rule + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td width="110" valign="middle"><img src="' + SITE + '/assets/img/logo-zul.png" width="96" alt="Zül Yükseliş Çalıştayı" style="display:block;border:0;width:96px;height:auto"></td>' +
+    '<td valign="middle" align="right" style="font:11px/1.6 ' + SANS + ';color:' + soft + ';letter-spacing:.5px"><b style="font:700 13px/1.4 ' + SANS + ';color:' + ink + ';letter-spacing:1.5px">ZÜL YÜKSELİŞ ÇALIŞTAYI</b><br>Organizasyon Kurulu · 2027<br>' +
+    '<a href="' + SITE + '" style="color:' + soft + ';text-decoration:none">zulcal.online</a></td></tr></table></td></tr>' +
+    // içerik
+    '<tr><td class="fp" style="padding:34px 40px 10px">' +
+    '<p style="margin:0 0 6px;font:11px/1.4 ' + SANS + ';letter-spacing:1.5px;text-transform:uppercase;color:' + soft + '">Konu</p>' +
+    '<h1 style="margin:0 0 26px;font:700 21px/1.35 ' + SERIF + ';color:' + ink + '">' + title + '</h1>' +
+    body +
+    (attach ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0">' + attach + '</table>' : '') +
+    link + '</td></tr>' +
+    // imza bloğu
+    '<tr><td class="fp" style="padding:20px 40px 34px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td style="border-left:3px solid #e8231b;padding:2px 0 2px 14px;font:13px/1.6 ' + SANS + ';color:' + soft + '">' +
+    '<b style="color:' + ink + '">Zül Yükseliş Çalıştayı 2027</b><br>' +
+    '<a href="mailto:info@zulcal.online" style="color:' + soft + ';text-decoration:none">info@zulcal.online</a> · ' +
+    '<a href="' + SITE + '" style="color:' + soft + ';text-decoration:none">www.zulcal.online</a> · ' +
+    '<a href="https://instagram.com/zulcal27" style="color:' + soft + ';text-decoration:none">@zulcal27</a></td></tr></table></td></tr>' +
+    '</table>' +
+    '<p style="max-width:620px;margin:14px auto 0;font:11px/1.6 ' + SANS + ';color:#8a929e;text-align:center">' +
+    (o.footNote ? escH(o.footNote) + ' ' : '') + 'Bu e-posta ve ekleri yalnızca alıcısına yöneliktir. Size yanlışlıkla ulaştıysa lütfen bize bildirip siliniz.</p>' +
+    '</td></tr></table></body></html>';
+}
+
 /* Panelden seçilebilen sabit ekler: yalnızca bu liste, sitenin kendi dosyalarından çekilir */
 const ATTACH = {};
 /* Şablon butonu: yalnızca kendi sitemize giden bağlantılar */
@@ -205,7 +257,7 @@ async function sendMail(b, sender, origin) {
       msg.attachments.push({ filename: a.filename, content: Buffer.from(await r.arrayBuffer()), contentType: a.contentType });
     }
   }
-  msg.html = mailHtml(subject, text, { attachNames: want.map((k) => ATTACH[k].filename), cta: safeCta(b.cta) });
+  msg.html = mailHtml(subject, text, { attachNames: want.map((k) => ATTACH[k].filename), cta: safeCta(b.cta), style: b.style === "normal" ? "normal" : "resmi" });
   const tx = nodemailer.createTransport({
     host: process.env.MAIL_SMTP_HOST || "smtp.hostinger.com", port: 465, secure: true,
     auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS }
@@ -291,7 +343,7 @@ async function bulk(b, token, sender, origin) {
   const want = Array.isArray(b.attach) ? b.attach.filter((k) => ATTACH[k]).slice(0, 3) : [];
   const attachments = [];
   for (const k of want) { const a = ATTACH[k], r = await fetch(origin + a.path); if (!r.ok) { const e = new Error("ATTACH_FAILED"); e.http = 502; throw e; } attachments.push({ filename: a.filename, content: Buffer.from(await r.arrayBuffer()), contentType: a.contentType }); }
-  const html = mailHtml(subject, text, { attachNames: want.map((k) => ATTACH[k].filename), footNote: "Bu e-postayı zulcal.online'a kayıtlı olduğun için aldın.", cta: safeCta(b.cta) });
+  const html = mailHtml(subject, text, { attachNames: want.map((k) => ATTACH[k].filename), footNote: "Bu e-postayı zulcal.online'a kayıtlı olduğun için aldın.", cta: safeCta(b.cta), style: b.style === "resmi" ? "resmi" : "normal" });
   const tx = nodemailer.createTransport({ host: process.env.MAIL_SMTP_HOST || "smtp.hostinger.com", port: 465, secure: true, pool: true, maxConnections: 2,
     auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS } });
   const from = { name: "Zül Yükseliş Çalıştayı", address: process.env.MAIL_USER };

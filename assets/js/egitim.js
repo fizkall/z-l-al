@@ -105,6 +105,7 @@
         { h: "2. Yeni mail gönder", steps: [
           "“Yeni mail”e bas.",
           "Şablon seç (isteğe bağlı): “Kurum / okul iş birliği ve görüşme talebi” ya da “Ekip başvurusu sonucu (kabul)”. Şablon konu ve metni doldurur; kendine göre düzenle.",
+          "Görünüm seç: Resmi (kurum, okul, mekân, sponsor; antetli ve sade) ya da Normal (katılımcı ve ekip; renkli, sitenin tasarımında). Şablonlar uygun görünümü kendisi seçer.",
           "Kime: alıcının e-posta adresi. Konu: kısa ve net (ör. “Zül Yükseliş Çalıştayı · Mekân Görüşmesi”).",
           "Mesajı yaz → “Gönder”. Gönderildi uyarısı çıkınca mail “Gönderilen”e düşer."
         ], warn: "Mail “Zül Yükseliş Çalıştayı” adıyla, çalıştayın resmi adresinden gider. Kişisel üslup, argo, emoji kullanma; gönderen olarak senin hesabın kayda geçer." },
@@ -139,6 +140,7 @@
         { h: "2. Sponsorluk maili gönder", steps: [
           "“Yeni mail” → Şablon: “Sponsorluk / destek talebi”.",
           "Şablondaki köşeli parantezli yerleri doldur: [Kurum adı], [destek türü], [görünürlük karşılığı].",
+          "Görünüm “Resmi” kalsın; sponsorlara her zaman resmi görünümle yaz.",
           "Kime: kurumun resmi iletişim / pazarlama adresi. Konu şablondan gelir, kuruma göre düzenleyebilirsin.",
           "Gönder. Sonra “Gönderilen”den gittiğini kontrol et."
         ] },

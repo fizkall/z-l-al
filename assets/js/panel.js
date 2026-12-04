@@ -608,7 +608,7 @@
   }
   /* Hazır mail şablonları (Yeni mail ekranında seçilir) */
   var MAIL_TPL = [{
-    id: "kurum", name: "Kurum / okul iş birliği ve görüşme talebi", attach: [],
+    id: "kurum", name: "Kurum / okul iş birliği ve görüşme talebi", attach: [], style: "resmi",
     subject: "Zül Yükseliş Çalıştayı · İş Birliği ve Görüşme Talebi",
     text: "Sayın Yetkili,\n\n" +
       "Bizler, geleneksel çalıştay anlayışını postmodern bir yaklaşımla yeniden yorumlayan Zül Yükseliş Çalıştayı Organizasyon Ekibi olarak sizlere ulaşmaktayız.\n\n" +
@@ -616,12 +616,12 @@
       "Uygun görmeniz hâlinde çalıştayımızı daha kapsamlı tanıtabileceğimiz ve olası iş birliği alanlarını konuşabileceğimiz bir görüşme talep ediyoruz.\n\n" +
       "İlginiz ve zamanınız için teşekkür ederiz.\n\nSaygılarımızla,\n\nZül Yükseliş Çalıştayı Organizasyon Ekibi\nInstagram: @zulcal27"
   }, {
-    id: "sonuc", name: "Ekip başvurusu sonucu (kabul)", attach: [], cta: { label: "Dijital kimliğimi aç →", path: "/kimlik.html" },
+    id: "sonuc", name: "Ekip başvurusu sonucu (kabul)", attach: [], style: "normal", cta: { label: "Dijital kimliğimi aç →", path: "/kimlik.html" },
     subject: "Zül Yükseliş Çalıştayı · Ekibimize hoş geldin!",
     text: "Merhaba,\n\nEkip başvurunu değerlendirdik ve seni Zül Yükseliş Çalıştayı ekibinde görmekten mutluluk duyacağımızı bildirmek isteriz.\n\n" +
       "Görev dağılımı ve ilk toplantı bilgileri kısa süre içinde departman başkanın tarafından iletilecek.\n\nSevgiler,\nZül Yükseliş Çalıştayı Düzenleme Kurulu"
   }, {
-    id: "sponsor", name: "Sponsorluk / destek talebi (Finans)", attach: [],
+    id: "sponsor", name: "Sponsorluk / destek talebi (Finans)", attach: [], style: "resmi",
     subject: "Zül Yükseliş Çalıştayı · Sponsorluk ve Destek Talebi",
     text: "Sayın Yetkili,\n\n" +
       "Bizler, geleneksel çalıştay anlayışını postmodern bir yaklaşımla yeniden yorumlayan Zül Yükseliş Çalıştayı Finans Ekibi olarak sizlere ulaşmaktayız.\n\n" +
@@ -646,6 +646,9 @@
         (isSup() && !c.inReplyTo ? '<div class="mx-mode" role="radiogroup" aria-label="Alıcı"><button type="button" data-m="one" class="' + (c.bulk ? "" : "on") + '">Tek kişi</button><button type="button" data-m="all" class="' + (c.bulk ? "on" : "") + '">Tüm kayıtlılar' + (c.count != null ? " (" + c.count + ")" : "") + '</button></div>' : '') +
         (c.bulk ? '<p class="mx-bulk">📣 Siteye kayıtlı <b>' + (c.count != null ? c.count + " kişiye" : "herkese") + '</b> gidecek (banlılar hariç). Herkes gizli alıcı (BCC) olur, kimse diğerlerinin adresini görmez.</p>'
           : '<label>Kime<input id="mx-to" type="text" value="' + esc(c.to || "") + '" placeholder="ornek@mail.com" required></label>') +
+        '<div class="mx-style" role="radiogroup" aria-label="Mail görünümü"><span>Görünüm</span>' +
+          '<button type="button" data-st="resmi" class="' + (c.style !== "normal" ? "on" : "") + '"><b>Resmi</b><small>Kurum, okul, sponsor · antetli, sade</small></button>' +
+          '<button type="button" data-st="normal" class="' + (c.style === "normal" ? "on" : "") + '"><b>Normal</b><small>Katılımcı, ekip, duyuru · renkli</small></button></div>' +
         '<label>Konu<input id="mx-sub" type="text" value="' + esc(c.subject || "") + '"></label>' +
         '<label>Mesaj<textarea id="mx-txt" rows="12" required>' + esc(c.text || "") + '</textarea></label>' +
         ((c.attach || []).length ? '<div class="mx-atts">' + c.attach.map(function (k) { return '<span class="mx-chip">📎 ' + esc(ATTACH_NAME[k] || k) + ' <button type="button" class="mx-unatt" data-k="' + k + '" aria-label="Eki kaldır">×</button></span>'; }).join("") + '</div>' : '') +
@@ -686,10 +689,11 @@
       keepForm(); var c = MS.compose; c.bulk = b.getAttribute("data-m") === "all"; render();
       if (c.bulk && c.count == null) mailApi({ action: "bulk", dry: true }).then(function (d) { c.count = d.count; if (tab === "mail" && MS.compose === c) { keepForm(); render(); } }, function (e) { toast(mailErr(e), "err"); });
     }; });
+    $$(".mx-style button", el).forEach(function (b) { b.onclick = function () { keepForm(); MS.compose.style = b.getAttribute("data-st"); render(); }; });
     var tp = $("#mx-tpl", el); if (tp) tp.onchange = function () {
       keepForm(); var t = MAIL_TPL.filter(function (x) { return x.id === tp.value; })[0], c = MS.compose;
       if (t) { if (c.text.trim() && c.text !== (MS.lastTpl || "") && !window.confirm("Yazdığın metin şablonla değiştirilsin mi?")) { tp.value = c.tpl || ""; return; }
-        c.tpl = t.id; c.subject = t.subject; c.text = t.text; c.attach = t.attach.slice(); c.cta = t.cta || null; MS.lastTpl = t.text; }
+        c.tpl = t.id; c.subject = t.subject; c.text = t.text; c.attach = t.attach.slice(); c.cta = t.cta || null; c.style = t.style || c.style; MS.lastTpl = t.text; }
       else { c.tpl = ""; c.attach = []; c.cta = null; }
       render();
     };
@@ -704,13 +708,13 @@
         if (!c.subject.trim()) { er.textContent = "Toplu mailde konu zorunlu."; return; }
         if (!window.confirm(c.count + " kayıtlı kişiye bu mail gönderilsin mi? Bu işlem geri alınamaz.")) return;
         btn.disabled = true; btn.textContent = "Gönderiliyor… (" + c.count + " kişi)"; er.textContent = "";
-        mailApi({ action: "bulk", subject: c.subject, text: c.text, attach: c.attach || [], cta: c.cta || null, expect: c.count })
+        mailApi({ action: "bulk", subject: c.subject, text: c.text, attach: c.attach || [], cta: c.cta || null, style: c.style === "resmi" ? "resmi" : "normal", expect: c.count })
           .then(function (d) { toast(d.sent + " kişiye gönderildi" + (d.failed ? " · " + d.failed + " başarısız" : "") + "."); MS.compose = null; render(); },
             function (e) { btn.disabled = false; btn.textContent = "Gönder"; er.textContent = e && e.code === "COUNT_CHANGED" ? "Bu arada yeni kayıt oldu; sayıyı güncellemek için 'Tüm kayıtlılar'a tekrar bas." : mailErr(e); });
         return;
       }
       btn.disabled = true; btn.textContent = "Gönderiliyor…"; er.textContent = "";
-      mailApi({ action: "send", to: c.to, subject: c.subject, text: c.text, inReplyTo: c.inReplyTo || "", references: c.references || "", attach: c.attach || [], cta: c.cta || null })
+      mailApi({ action: "send", to: c.to, subject: c.subject, text: c.text, inReplyTo: c.inReplyTo || "", references: c.references || "", attach: c.attach || [], cta: c.cta || null, style: c.style === "normal" ? "normal" : "resmi" })
         .then(function () { toast("Mail gönderildi."); MS.compose = null; MS.open = null; if (MS.box === "sent") mailLoad(); else render(); },
           function (e) { btn.disabled = false; btn.textContent = "Gönder"; er.textContent = mailErr(e); });
     };
