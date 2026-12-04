@@ -1427,3 +1427,11 @@ html,body{overflow-x:clip}
 .eg-warn{background:rgba(232,35,27,.12);border:1px solid rgba(232,35,27,.55)}
 .eg-tip b,.eg-warn b{display:inline-block;margin-right:6px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .eg-foot{margin-top:18px;font-size:.82rem}
+
+/* Ekip başvuruları: çok yakında */
+.soon-dot{background:var(--yellow)!important;box-shadow:0 0 10px var(--yellow)!important}
+.ekip-soon .btn.is-soon{background:var(--yellow);color:#0a2440!important}
+.ekip-soon .dept.is-soon .dept-go{color:#0a2440;background:var(--yellow);border:2px solid #0a2440;border-radius:999px;padding:3px 10px;align-self:flex-start;font-size:.8rem}
+.soon{background:#fff;color:#0a2440;border:3px solid #0a2440;box-shadow:4px 4px 0 #0a2440}
+.soon .script{color:var(--red)}
+.soon b{color:#0a2440}.soon span{color:#2b4a70}

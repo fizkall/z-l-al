@@ -160,6 +160,8 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     gate = $("#auth-gate"); if (!gate) return;
+    var af = $("#app-form");
+    if (af && af.getAttribute("data-form") === "ekip" && C.soon && C.soon.ekip) { gate.hidden = true; return; }   // çok yakında: giriş isteme
     if (demo) demoBackend(); else realBackend();
   });
 })();

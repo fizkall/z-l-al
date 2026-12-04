@@ -313,6 +313,7 @@
       $$('a[href$="komiteler.html"]').forEach(function (a) { a.hidden = !showC; });
       var anyOpen = apps.moderator !== false || apps.akas !== false || !!apps.delege;
       anyOpen = anyOpen || apps.ekip !== false;
+      if (SOON()) { $$(".status-pill").forEach(function (p) { p.innerHTML = "<i class='soon-dot'></i> Ekip başvuruları çok yakında"; }); return; }
       $$(".status-pill").forEach(function (p) { p.innerHTML = anyOpen ? "<i></i> " + (apps.ekip !== false ? "Ekip başvuruları açık" : apps.delege ? "Delege başvuruları açık" : "Akademi başvuruları açık") : "<i style='animation:none;opacity:.4'></i> Başvurular şu an kapalı"; });
     });
   }
@@ -333,7 +334,7 @@
       var root = document.documentElement.getAttribute("data-root") || "";
       var el = document.createElement("aside");
       el.className = "promo ann"; el.setAttribute("role", "status");
-      el.innerHTML = '<span class="ann-mark" aria-hidden="true">✦</span><a class="promo-txt" href="' + root + 'ekip-basvuru.html" data-track="ann_ekip"><b>Ekip başvurularımız açıldı!</b><span>Departmanını seç, ekibimizde yerini al →</span></a><button type="button" class="promo-x" aria-label="Kapat">×</button>';
+      el.innerHTML = '<span class="ann-mark" aria-hidden="true">✦</span><a class="promo-txt" href="' + root + 'ekip-basvuru.html" data-track="ann_ekip"><b>' + (SOON() ? 'Ekip başvurularımız çok yakında!' : 'Ekip başvurularımız açıldı!') + '</b><span>' + (SOON() ? 'Departmanlarımıza göz at, takipte kal ✦' : 'Departmanını seç, ekibimizde yerini al →') + '</span></a><button type="button" class="promo-x" aria-label="Kapat">×</button>';
       document.body.appendChild(el);
       try { sessionStorage.setItem("yy-ann-ekip", "1"); } catch (e) {}
       requestAnimationFrame(function () { el.classList.add("on"); });
@@ -430,17 +431,32 @@
       el.querySelector(".promo-x").onclick = function () { clearTimeout(t); close(); };
     }, 7000);
   }
+  /* ---------- Ekip başvuruları "çok yakında" ---------- */
+  function SOON() { return !!(C.soon && C.soon.ekip); }
+  window.YYsoon = SOON;
+  function soonMode() {
+    if (!SOON()) return;
+    document.documentElement.classList.add("ekip-soon");
+    var t = $("#bas-title"); if (t) t.innerHTML = 'Ekip başvurularımız <span class="script">çok yakında!</span>';
+    $$('a[href*="ekip-basvuru.html"]').forEach(function (a) {
+      if (a.closest(".page-panel")) return;
+      a.classList.add("soon-open", "is-soon"); a.setAttribute("aria-disabled", "true"); a.removeAttribute("data-track");
+      if (a.classList.contains("dept")) { var g = $(".dept-go", a); if (g) g.textContent = "Çok yakında"; return; }
+      if (a.classList.contains("btn")) a.innerHTML = "Çok yakında ✦";
+    });
+    $$(".recruit-cta .muted").forEach(function (p) { p.textContent = "Başvurular açıldığında departmanını formun içinde seçeceksin. Instagram'dan @zulcal27'yi takip et, ilk sen duy."; });
+  }
   function soon() {
     var old = $(".soon"); if (old) old.remove();
     var t = document.createElement("div"); t.className = "soon"; t.setAttribute("role", "status");
-    t.innerHTML = '<span class="script" aria-hidden="true">oyun</span><div><b>Çok yakında</b><span>Zül Yükseliş oyunu hazırlanıyor. Takipte kal.</span></div>';
+    t.innerHTML = '<span class="script" aria-hidden="true">✦</span><div><b>Çok yakında</b><span>Ekip başvuruları çok yakında açılıyor. Instagram\'dan @zulcal27\'yi takipte kal.</span></div>';
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".soon-open")) { e.preventDefault(); soon(); YYtrack("game_soon"); } });
 
   document.addEventListener("DOMContentLoaded", function () {
     showInstallEntries(); maybeToast(); applySettings();
-    buildBackground(); header(); richContact(); contact(); committees(); facts(); secNav(); deptGrid(); timeline(); countdown(); reveal(); mobileCta(); cookies(); announce(); promo(); installBar(); banCheck(); staffPrompt(); hit();
+    buildBackground(); header(); richContact(); contact(); committees(); facts(); secNav(); deptGrid(); soonMode(); timeline(); countdown(); reveal(); mobileCta(); cookies(); announce(); promo(); installBar(); banCheck(); staffPrompt(); hit();
     $$("[data-track]").forEach(function (a) { a.addEventListener("click", function () { YYtrack("cta_click", { cta: a.getAttribute("data-track") }); }); });
   });
 })();

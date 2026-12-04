@@ -440,6 +440,10 @@
     setTimeout(omxNotice, 0);
     draftKey = "yy-draft-" + kind + (authUser ? "-" + authUser.uid : "");
 
+    if (kind === "ekip" && C.soon && C.soon.ekip) {
+      form.innerHTML = '<div class="panel" style="text-align:center"><p class="eyebrow">Ekip Başvurusu · 2027</p><h2 style="font-family:var(--serif);font-weight:400;font-size:2.2rem;margin:4px 0 8px;color:var(--yellow)">Çok yakında!</h2><p class="muted" style="max-width:440px;margin:0 auto 18px">Ekip başvurularımız çok yakında açılıyor. Açıldığı an duymak için Instagram\'dan <b>@zulcal27</b>\'yi takip et.</p><div class="cta-row" style="justify-content:center"><a class="btn" href="https://instagram.com/zulcal27" target="_blank" rel="noopener">Instagram\'da takip et</a><a class="btn ghost" href="index.html">Ana sayfa</a></div></div>';
+      return;
+    }
     var closed = !C.applicationsOpen || (C.deadline && Date.now() > new Date(C.deadline).getTime()) || (liveSettings && liveSettings.apps && liveSettings.apps[kind] === false);
     if (closed) {
       form.innerHTML = '<div class="panel" style="text-align:center"><h2 style="font-family:var(--serif);font-weight:500;font-size:2rem;margin:0 0 8px">Başvurular kapandı</h2><p class="muted">İlgin için teşekkürler. Gelişmeler için Instagram hesabımızı takip edebilirsin.</p><a class="btn" href="index.html">Ana sayfaya dön</a></div>';
@@ -500,6 +504,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var f = $("#app-form"); if (!f) return;
+    if (f.getAttribute("data-form") === "ekip" && C.soon && C.soon.ekip) { initForm(null); return; }
     if (!(C.auth && C.auth.required)) { YYsettings().then(function (st) { liveSettings = st; initForm(null); }); return; }
     f.hidden = true;
     var go2 = function (u) { if (u) YYsettings().then(function (st) { liveSettings = st; initForm(u); }); };
