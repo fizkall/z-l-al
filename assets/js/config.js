@@ -44,7 +44,7 @@ window.YY = {
 
   /* ---- İletişim (site altbilgisi, iletişim bölümü, gizlilik metni) ---- */
   contact: {
-    email: ""  /* DÜZENLE: iletişim e-postası */,
+    email: "info@zulcal.online",
     instagram: "zulcal27",
     organizer: "Zül Yükseliş Çalıştayı Düzenleme Kurulu", // KVKK veri sorumlusu adı
 
