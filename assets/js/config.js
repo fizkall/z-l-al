@@ -81,6 +81,7 @@ window.YY = {
     { email: "xoelifyilmaz@gmail.com",      name: "Elif Yılmaz",           role: "KAPTAN", dept: "Saha & Güvenlik" },
     { email: "dazai6875@gmail.com",         name: "Hanzade Evcil",         role: "KAPTAN", dept: "Halkla İlişkiler (PR)" },
     { email: "zeynepkabatas53@icloud.com",  name: "Zeynep Feyza Kabataş",  role: "KAPTAN", dept: "Halkla İlişkiler (PR)" },
+    { email: "pelinarmgn5@gmail.com",       name: "Pelin Armağan",         role: "KAPTAN", dept: "İnsan Kaynakları", task: "İnsan Kaynakları Başkanı" },
     { email: "ranaece1261@gmail.com",       name: "Rana Ece Karamollaoğlu", role: "KAPTAN", dept: "İnsan Kaynakları", task: "İnsan Kaynakları Koordinatörü" },
     { email: "aryagunes0@gmail.com",        name: "Arya Güneş",            role: "KAPTAN", dept: "Press" },
     { email: "laraguler15@gmail.com",       name: "Lara Güler",            role: "KAPTAN", dept: "Press" }
