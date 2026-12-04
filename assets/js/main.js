@@ -355,7 +355,7 @@
       w.innerHTML = '<div class="ban-box"><div class="ban-ico" aria-hidden="true">⛔</div><h1>Site erişiminiz engellendi</h1>' +
         '<p>Bu hesabın Zül Yükseliş Çalıştayı 2027 sitesine erişimi yönetim tarafından engellendi.</p>' +
         (reason && reason !== "1" ? '<p class="ban-why">Gerekçe: ' + esc(reason) + '</p>' : '') +
-        '<p class="ban-mail">Bir hata olduğunu düşünüyorsan <a href="mailto:' + esc((C.contact || {}).email || "zulcal27@gmail.com") + '">' + esc((C.contact || {}).email || "zulcal27@gmail.com") + '</a> adresine yaz.</p><button type="button" class="btn ban-out">Hesaptan çık</button></div>';
+        '<p class="ban-mail">Bir hata olduğunu düşünüyorsan <a href="mailto:' + esc((C.contact || {}).email || "info@zulcal.online") + '">' + esc((C.contact || {}).email || "info@zulcal.online") + '</a> adresine yaz.</p><button type="button" class="btn ban-out">Hesaptan çık</button></div>';
       document.body.appendChild(w);
       w.querySelector(".ban-out").onclick = function () {
         var b = this; b.disabled = true; b.textContent = "Çıkış yapılıyor…";

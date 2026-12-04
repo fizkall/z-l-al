@@ -1,10 +1,10 @@
 /* Panel mail kutusu — Vercel sunucu fonksiyonu (/api/mail)
  *
- * zulcal27@gmail.com kutusunu (Hostinger IMAP/SMTP) panelde okumak ve yanıtlamak için.
+ * info@zulcal.online kutusunu (Hostinger IMAP/SMTP) panelde okumak ve yanıtlamak için.
  * Şifre yalnızca Vercel ortam değişkeninde durur; tarayıcıya hiç gitmez.
  *
  * Vercel → Settings → Environment Variables:
- *   MAIL_USER    zulcal27@gmail.com
+ *   MAIL_USER    info@zulcal.online
  *   MAIL_PASS    kutunun şifresi
  *   MAIL_ADMINS  (isteğe bağlı) erişebilecek ek e-postalar, virgülle. Süper yetkili, GK, Organizasyon ve Finans departmanları her zaman erişir.
  *   MAIL_IMAP_HOST / MAIL_SMTP_HOST (isteğe bağlı; varsayılan imap.hostinger.com / smtp.hostinger.com)
@@ -159,7 +159,7 @@ function mailHtml(subject, text, opts) {
     (o.footNote ? escH(o.footNote) + '<br>' : '') +
     '<a href="' + SITE + '" style="color:' + C.cream + ';text-decoration:none">zulcal.online</a> &nbsp;·&nbsp; ' +
     '<a href="https://instagram.com/zulcal27" style="color:' + C.cream + ';text-decoration:none">@zulcal27</a> &nbsp;·&nbsp; ' +
-    '<a href="mailto:zulcal27@gmail.com" style="color:' + C.cream + ';text-decoration:none">zulcal27@gmail.com</a>' +
+    '<a href="mailto:info@zulcal.online" style="color:' + C.cream + ';text-decoration:none">info@zulcal.online</a>' +
     '<div style="margin-top:12px;color:#6d665a">© 2026 ZÜLÇAL\'27</div></td></tr>' +
     "</table></td></tr></table></body></html>";
 }

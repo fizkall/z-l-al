@@ -130,7 +130,7 @@
   var SUB = { ozet: "Genel durum ve sayılar", basvuru: "Gelen başvuruları değerlendir", kayitli: "Siteye kayıtlı hesaplar, ban", katilimci: "Kodlar, yoklama, materyal",
     giris: "Kod okut, içeridekiler", ikram: "Su ve yemek dağıtımı", telsiz: "Güvenlik ekibi mesajları", bildirim: "Sahadan olay ve talepler",
     odul: "Çekiliş ve ödül dağıtımı", ekip: "Görevler ve takvim", foto: "Etkinlik fotoğrafları", agac: "Ağaçlar ve gelen mesajlar",
-    mail: "zulcal27@gmail.com kutusu", veri: "Kaç kişi girdi, nereden, hangi ilden", yetki: "Rol ve departman yetkileri", ayar: "Başvuru açma/kapama, sıfırlama", egitim: "Site nasıl kullanılır · rehberler" };
+    mail: "info@zulcal.online kutusu", veri: "Kaç kişi girdi, nereden, hangi ilden", yetki: "Rol ve departman yetkileri", ayar: "Başvuru açma/kapama, sıfırlama", egitim: "Site nasıl kullanılır · rehberler" };
   function ico(id, cls) { return '<span class="pv-ico t-' + (TINT[id] || "gray") + (cls ? " " + cls : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + (ICO[id] || ICO.menu) + '</svg></span>'; }
   var TABS_OK = [];
   function navIds() {
@@ -584,7 +584,7 @@
     $("#vz-ref", el).onclick = function () { VS.rows = null; visitsLoad(); };
   };
 
-  /* ---------- Mail kutusu (zulcal27@gmail.com, /api/mail üzerinden; şifre sunucuda) ---------- */
+  /* ---------- Mail kutusu (info@zulcal.online, /api/mail üzerinden; şifre sunucuda) ---------- */
   var MS = { box: "inbox", page: 0, list: null, open: null, compose: null, busy: false, err: "" };
   function mailApi(body) {
     if (demo) return Promise.reject({ code: "DEMO" });
@@ -637,7 +637,7 @@
     if (!MS.list && !MS.busy && !MS.err) { setTimeout(mailLoad, 0); }
     var head = '<div class="mx-top p-keep"><div class="mx-tabs"><button class="' + (MS.box === "inbox" ? "on" : "") + '" data-box="inbox">Gelen</button><button class="' + (MS.box === "sent" ? "on" : "") + '" data-box="sent">Gönderilen</button></div>' +
       '<div class="mx-acts"><button class="btn sm ghost" id="mx-ref">Yenile</button><button class="btn sm" id="mx-new">Yeni mail</button></div></div>' +
-      '<p class="muted mx-who">zulcal27@gmail.com · GK, Organizasyon ve Finans ekipleri görür.</p>';
+      '<p class="muted mx-who">info@zulcal.online · GK, Organizasyon ve Finans ekipleri görür.</p>';
     var body = "";
     if (MS.compose) {
       var c = MS.compose;
@@ -650,7 +650,7 @@
         '<label>Mesaj<textarea id="mx-txt" rows="12" required>' + esc(c.text || "") + '</textarea></label>' +
         ((c.attach || []).length ? '<div class="mx-atts">' + c.attach.map(function (k) { return '<span class="mx-chip">📎 ' + esc(ATTACH_NAME[k] || k) + ' <button type="button" class="mx-unatt" data-k="' + k + '" aria-label="Eki kaldır">×</button></span>'; }).join("") + '</div>' : '') +
         '<div class="mx-row"><button class="btn" type="submit" id="mx-send">Gönder</button><button class="btn ghost" type="button" id="mx-cancel">Vazgeç</button><span class="mx-err" role="alert"></span></div>' +
-        '<p class="muted" style="font-size:.8rem">"Zül Yükseliş Çalıştayı &lt;zulcal27@gmail.com&gt;" adıyla gider; gönderen olarak senin hesabın kayda geçer.</p></form>';
+        '<p class="muted" style="font-size:.8rem">"Zül Yükseliş Çalıştayı &lt;info@zulcal.online&gt;" adıyla gider; gönderen olarak senin hesabın kayda geçer.</p></form>';
     } else if (MS.open) {
       var m = MS.open;
       if (m.loading) body = '<p class="muted">Açılıyor…</p>';
