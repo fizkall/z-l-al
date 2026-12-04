@@ -163,6 +163,7 @@
       el.textContent = online ? (n ? "Senkron · " + n : "") : "Çevrimdışı" + (n ? " · " + n : "");
     });
     var start = (location.hash || "").replace("#", "");
+    if (start.indexOf("egitim/") === 0 && window.YYEgitim) { YYEgitim.select(start.split("/")[1]); start = "egitim"; }
     open(start === "menu" || TABS_OK.some(function (t) { return t.id === start; }) ? start : (navIds()[0] || "menu"));
   }
   function viewMenu(el) {

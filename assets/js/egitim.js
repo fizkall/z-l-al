@@ -193,5 +193,5 @@
     Array.prototype.forEach.call(el.querySelectorAll(".eg-go"), function (b) { b.onclick = function () { ctx.open(b.getAttribute("data-go")); }; });
   }
 
-  window.YYEgitim = { guides: GUIDES, visible: visible, render: render };
+  window.YYEgitim = { guides: GUIDES, visible: visible, render: render, select: function (id) { state.open = id || ""; } };
 })();
