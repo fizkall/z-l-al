@@ -102,30 +102,36 @@ async function readMail(which, uid) {
 }
 
 /* ---------- ZÜLÇAL'27 kurumsal HTML mail şablonu ----------
- * Siyah zemin, krem yazı, kırmızı vurgu; tablo düzeni ve satır içi stiller (Gmail, Outlook, iOS Mail uyumlu).
+ * Sitenin tasarımı: gökyüzü mavisi zemin, beyaz "sticker" kart (lacivert kontur + kayık gölge),
+ * kırmızı-sarı vurgular, kayan şerit görünümlü bant, çimen yeşili alt bilgi.
+ * Tablo düzeni ve satır içi stiller (Gmail, Outlook, iOS Mail uyumlu).
  * Panelde yazılan düz metin otomatik biçimlenir: boş satır = paragraf, "• " / "- " = liste, "> " = alıntı. */
 const SITE = "https://www.zulcal.online";
-const C = { bg: "#050505", card: "#0f0e0d", line: "#2a2621", cream: "#f3e6c8", mute: "#a99f8c", red: "#d91b14" };
+const C = { sky: "#61cbf5", skyL: "#c9efff", card: "#ffffff", navy: "#0a2440", ink: "#0a2440", mute: "#4a6688", line: "#d6e6f5",
+  red: "#e8231b", redD: "#b5150f", yellow: "#ffc928", cream: "#fff6dc", grass: "#5cc23a", grassD: "#2f7d22" };
+const F = "'Nunito','Trebuchet MS',Arial,Helvetica,sans-serif";
+const FH = "'Baloo 2','Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif";
 const escH = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function linkify(t) {
-  return escH(t).replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" style="color:' + C.cream + ';text-decoration:underline">$1</a>')
-    .replace(/\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g, '<a href="mailto:$1" style="color:' + C.cream + ';text-decoration:underline">$1</a>')
-    .replace(/(^|[\s(])((?:www\.)?zulcal\.online)(\/[\w\-./#?=%&]*[\w/])?(?![\w@])/g, (m0, pre, host, path) => pre + '<a href="' + SITE + escH(path || "") + '" style="color:' + C.cream + ';text-decoration:underline">' + host + (path || "") + "</a>");
+  const A = 'style="color:' + C.red + ';text-decoration:underline;font-weight:700"';
+  return escH(t).replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" ' + A + '>$1</a>')
+    .replace(/\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g, '<a href="mailto:$1" ' + A + '>$1</a>')
+    .replace(/(^|[\s(])((?:www\.)?zulcal\.online)(\/[\w\-./#?=%&]*[\w/])?(?![\w@])/g, (m0, pre, host, path) => pre + '<a href="' + SITE + escH(path || "") + '" ' + A + '>' + host + (path || "") + "</a>");
 }
 function bodyHtml(text) {
-  const P = 'margin:0 0 16px;font:16px/1.7 Georgia,\'Times New Roman\',serif;color:' + C.cream;
+  const P = 'margin:0 0 16px;font:16px/1.7 ' + F + ';color:' + C.ink;
   const blocks = String(text).replace(/\r/g, "").split(/\n{2,}/);
   return blocks.map((b) => {
     const lines = b.split("\n").filter((l) => l.trim() !== "");
     if (!lines.length) return "";
     if (lines.every((l) => /^\s*>/.test(l)))
-      return '<div style="margin:6px 0 16px;padding:4px 0 4px 14px;border-left:2px solid ' + C.line + ';font:14px/1.6 Arial,sans-serif;color:' + C.mute + '">' + lines.map((l) => linkify(l.replace(/^\s*>\s?/, ""))).join("<br>") + "</div>";
+      return '<div style="margin:6px 0 16px;padding:10px 14px;border-left:4px solid ' + C.yellow + ';background:' + C.cream + ';border-radius:0 12px 12px 0;font:14px/1.6 ' + F + ';color:' + C.mute + '">' + lines.map((l) => linkify(l.replace(/^\s*>\s?/, ""))).join("<br>") + "</div>";
     if (lines.every((l) => /^\s*(•|-|\*)\s+/.test(l))) {
       const kv = lines.every((l) => /^\s*(•|-|\*)\s+[^:]{1,40}:\s*\S/.test(l));
       return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 18px">' + lines.map((l) => {
         const t = l.replace(/^\s*(•|-|\*)\s+/, ""), m = kv && t.match(/^([^:]{1,40}):\s*(.+)$/);
-        return '<tr><td width="22" valign="top" style="padding:6px 0;color:' + C.red + ';font:16px/1.5 Georgia,serif">◆</td><td style="padding:6px 0;border-bottom:1px solid ' + C.line + ';font:15px/1.5 Arial,sans-serif;color:' + C.cream + '">' +
-          (m ? '<b style="color:' + C.cream + '">' + linkify(m[1]) + '</b><span style="color:' + C.mute + '"> · ' + linkify(m[2]) + "</span>" : linkify(t)) + "</td></tr>";
+        return '<tr><td width="24" valign="top" style="padding:7px 0;color:' + C.red + ';font:15px/1.5 ' + F + '">✦</td><td style="padding:7px 0;border-bottom:2px dashed ' + C.line + ';font:15px/1.5 ' + F + ';color:' + C.ink + '">' +
+          (m ? '<b style="color:' + C.ink + '">' + linkify(m[1]) + '</b><span style="color:' + C.mute + '"> · ' + linkify(m[2]) + "</span>" : linkify(t)) + "</td></tr>";
       }).join("") + "</table>";
     }
     return '<p style="' + P + '">' + lines.map(linkify).join("<br>") + "</p>";
@@ -133,35 +139,44 @@ function bodyHtml(text) {
 }
 function mailHtml(subject, text, opts) {
   const o = opts || {}, title = escH(subject || "Zül Yükseliş Çalıştayı");
+  const head = escH(String(subject || "Zül Yükseliş Çalıştayı").replace(/^Zül Yükseliş Çalıştayı\s*[·\-–|:]\s*/, ""));
   const pre = escH(String(text).replace(/\s+/g, " ").slice(0, 120));
-  const attach = (o.attachNames || []).map((n) => '<tr><td style="padding:12px 16px;border:1px solid ' + C.line + ';border-radius:12px;font:14px/1.4 Arial,sans-serif;color:' + C.cream + '">📎&nbsp; ' + escH(n) + ' <span style="color:' + C.mute + '">· ekte</span></td></tr>').join("");
-  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>' + title + '</title></head>' +
-    '<body style="margin:0;padding:0;background:' + C.bg + '" bgcolor="' + C.bg + '">' +
+  const attach = (o.attachNames || []).map((n) => '<tr><td style="padding:12px 16px;border:2px solid ' + C.navy + ';border-radius:12px;background:' + C.cream + ';font:700 14px/1.4 ' + F + ';color:' + C.ink + '">📎&nbsp; ' + escH(n) + ' <span style="color:' + C.mute + ';font-weight:400">· ekte</span></td></tr>').join("");
+  const star = '<span style="color:' + C.yellow + '">&nbsp;✦&nbsp;</span>';
+  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>' + title + '</title>' +
+    '<style>:root{color-scheme:light only}@media (max-width:620px){.zp{padding:26px 20px 24px!important}.zh{font-size:26px!important}}</style></head>' +
+    '<body style="margin:0;padding:0;background:' + C.sky + '" bgcolor="' + C.sky + '">' +
     '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + C.bg + '" style="background:' + C.bg + '"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + C.sky + '" style="background:' + C.sky + ' linear-gradient(180deg,#1aa3ec 0%,#61cbf5 45%,#c9efff 100%)"><tr><td align="center" style="padding:26px 12px 0">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">' +
-    // üst bant
-    '<tr><td align="center" style="padding:8px 0 22px"><a href="' + SITE + '" style="text-decoration:none"><img src="' + SITE + '/assets/img/logo-400-v2.png" width="76" height="76" alt="ZÜLÇAL\'27" style="display:block;border:0;border-radius:50%"></a>' +
-    '<div style="margin-top:12px;font:11px/1 Arial,sans-serif;letter-spacing:5px;color:' + C.mute + '">ZÜL YÜKSELİŞ ÇALIŞTAYI 2027</div></td></tr>' +
-    // kart
-    '<tr><td bgcolor="' + C.card + '" style="background:' + C.card + ';border:1px solid ' + C.line + ';border-radius:20px;padding:36px 34px 30px">' +
-    '<div style="width:46px;height:3px;background:' + C.red + ';margin:0 0 18px"></div>' +
-    '<h1 style="margin:0 0 22px;font:700 28px/1.25 Georgia,\'Times New Roman\',serif;color:' + C.cream + '">' + title + '</h1>' +
+    // logo
+    '<tr><td align="center" style="padding:6px 0 18px"><a href="' + SITE + '" style="text-decoration:none"><img src="' + SITE + '/assets/img/logo-zul.png" width="260" alt="Zül Yükseliş Çalıştayı" style="display:block;border:0;width:260px;max-width:70%;height:auto"></a></td></tr>' +
+    // şerit
+    '<tr><td align="center" bgcolor="' + C.red + '" style="background:' + C.red + ';border:3px solid ' + C.navy + ';border-radius:14px;padding:10px 8px;font:800 12px/1.3 ' + F + ';letter-spacing:1px;color:#ffffff;text-transform:uppercase">' +
+    'Eğlence' + star + 'Etkileşim' + star + 'Özgür düşünce' + star + 'Deneyim</td></tr>' +
+    '<tr><td style="height:18px;line-height:18px;font-size:0">&nbsp;</td></tr>' +
+    // kart (lacivert kayık gölge: sağ + alt kalın kenar)
+    '<tr><td style="border-right:7px solid ' + C.navy + ';border-bottom:7px solid ' + C.navy + ';border-radius:24px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="zp" bgcolor="' + C.card + '" style="background:' + C.card + ';border:3px solid ' + C.navy + ';border-radius:22px;padding:34px 34px 30px">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px"><tr><td bgcolor="' + C.navy + '" style="background:' + C.navy + ';border-radius:999px;padding:6px 12px;font:800 10px/1 ' + F + ';letter-spacing:3px;color:#ffffff">ZÜLÇAL\'27</td></tr></table>' +
+    '<h1 class="zh" style="margin:0 0 22px;font:800 30px/1.15 ' + FH + ';color:' + C.red + '">' + head + '</h1>' +
     bodyHtml(text) +
     (attach ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:8px 0 6px">' + attach + "</table>" : "") +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 4px"><tr><td bgcolor="' + C.red + '" style="border-radius:999px;background:' + C.red + '">' +
-    '<a href="' + escH(o.cta && o.cta.url || SITE) + '" style="display:inline-block;padding:14px 28px;font:600 15px/1 Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:999px">' + escH(o.cta && o.cta.label || "zulcal.online'u ziyaret et →") + '</a></td></tr></table>' +
-    "</td></tr>" +
-    // alt bilgi
-    '<tr><td align="center" style="padding:26px 16px 8px;font:12px/1.7 Arial,sans-serif;color:' + C.mute + '">' +
-    '<div style="font:italic 18px/1.2 Georgia,serif;color:' + C.red + ';margin-bottom:10px">Zıtlıkların uyumu</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 4px"><tr><td bgcolor="' + C.red + '" style="background:' + C.red + ';border:3px solid ' + C.navy + ';border-radius:14px;box-shadow:4px 4px 0 ' + C.navy + '">' +
+    '<a href="' + escH(o.cta && o.cta.url || SITE) + '" style="display:inline-block;padding:14px 26px;font:800 16px/1 ' + F + ';color:#ffffff;text-decoration:none;border-radius:12px">' + escH(o.cta && o.cta.label || "zulcal.online'u ziyaret et →") + '</a></td></tr></table>' +
+    '</td></tr></table></td></tr>' +
+    '<tr><td style="height:26px;line-height:26px;font-size:0">&nbsp;</td></tr>' +
+    "</table></td></tr>" +
+    // çimen alt bilgi
+    '<tr><td align="center" bgcolor="' + C.grass + '" style="background:' + C.grass + ';border-top:5px solid ' + C.grassD + ';padding:24px 16px 26px;font:13px/1.7 ' + F + ';color:#0f3d0a">' +
+    '<div style="font:800 20px/1.2 ' + FH + ';color:#ffffff;margin-bottom:8px">Yeni nesil bir çalıştay kültürü</div>' +
     'Bu e-posta Zül Yükseliş Çalıştayı Organizasyon Ekibi tarafından gönderilmiştir.<br>' +
     (o.footNote ? escH(o.footNote) + '<br>' : '') +
-    '<a href="' + SITE + '" style="color:' + C.cream + ';text-decoration:none">zulcal.online</a> &nbsp;·&nbsp; ' +
-    '<a href="https://instagram.com/zulcal27" style="color:' + C.cream + ';text-decoration:none">@zulcal27</a> &nbsp;·&nbsp; ' +
-    '<a href="mailto:info@zulcal.online" style="color:' + C.cream + ';text-decoration:none">info@zulcal.online</a>' +
-    '<div style="margin-top:12px;color:#6d665a">© 2026 ZÜLÇAL\'27</div></td></tr>' +
-    "</table></td></tr></table></body></html>";
+    '<a href="' + SITE + '" style="color:#ffffff;font-weight:800;text-decoration:none">zulcal.online</a> &nbsp;·&nbsp; ' +
+    '<a href="https://instagram.com/zulcal27" style="color:#ffffff;font-weight:800;text-decoration:none">@zulcal27</a> &nbsp;·&nbsp; ' +
+    '<a href="mailto:info@zulcal.online" style="color:#ffffff;font-weight:800;text-decoration:none">info@zulcal.online</a>' +
+    '<div style="margin-top:10px;color:#1f5a16">© 2026 ZÜLÇAL\'27</div></td></tr>' +
+    "</table></body></html>";
 }
 
 /* Panelden seçilebilen sabit ekler: yalnızca bu liste, sitenin kendi dosyalarından çekilir */
