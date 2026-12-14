@@ -196,14 +196,14 @@ window.YY = {
   /* ---- "Çok yakında" modu ----
      ekip: true iken ekip başvuru formu açılmaz; sitedeki tüm "Başvur" butonları "Çok yakında" olur.
      Başvuruları açmak için false yap. */
-  soon: { ekip: true },
+  soon: { ekip: false },
 
   /* ---- Başvuru tarihleri ---- */
   applicationsOpen: true,
   deadline: "", // DÜZENLE: "2027-01-15T23:59:00+03:00" — boşsa geri sayım gösterilmez
 
   timeline: [
-    { title: "Başvurular", text: "Ekip başvuruları çok yakında açılıyor: departmanını seç, kendini anlat.", date: "Çok yakında" },
+    { title: "Başvurular", text: "Ekip başvuruları açık: departmanını seç, kendini anlat.", date: "Şimdi" },
     { title: "Değerlendirme", text: "Her departman kendi başvurularını okur ve değerlendirir.", date: "Başvuru kapanışından sonra" },
     { title: "Mülakat", text: "Ön elemeyi geçen adaylarla kısa bir görüşme yapılır.", date: "Duyurulacak" },
     { title: "Sonuçlar", text: "Sonuçlar e-posta ile bildirilir.", date: "Duyurulacak" }
