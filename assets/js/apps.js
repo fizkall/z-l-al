@@ -204,7 +204,7 @@
   var omxP = null;
   function omxInfo() {
     if (demo) return Promise.resolve({ enabled: false });
-    if (!omxP) omxP = fetch("/api/ortammix", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { enabled: false }; }).catch(function () { return { enabled: false }; });
+    if (!omxP) omxP = fetch(((window.YY && YY.apiBase) || "") + "/api/ortammix", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { enabled: false }; }).catch(function () { return { enabled: false }; });
     return omxP;
   }
   function decisionHtml(it) {
@@ -251,7 +251,7 @@
       function call(action) {
         st.textContent = "…";
         return F.auth.currentUser.getIdToken().then(function (t) {
-          return fetch("/api/ortammix", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: action, appId: it.id }) });
+          return fetch(((window.YY && YY.apiBase) || "") + "/api/ortammix", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: action, appId: it.id }) });
         }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
           .then(function (d) {
             if (d.sent === false) { st.textContent = "Gönderilmemiş"; sb.hidden = false; return; }
@@ -278,7 +278,7 @@
         if (!send) { rej.hidden = true; btn.disabled = false; return; }
         msg.textContent = "Mail gönderiliyor…";
         F.auth.currentUser.getIdToken().then(function (t) {
-          return fetch("/api/mail", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: "reject", appId: it.id }) });
+          return fetch(((window.YY && YY.apiBase) || "") + "/api/mail", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: "reject", appId: it.id }) });
         }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw d; return d; }); })
           .then(function (d) { msg.textContent = "✉ Ret maili gönderildi: " + d.to; setTimeout(function () { rej.hidden = true; btn.disabled = false; }, 2500); },
             function (e) { btn.disabled = false; msg.textContent = "Başvuru reddedildi ama mail gönderilemedi (" + ((e && e.code) || "bağlantı") + ")."; });

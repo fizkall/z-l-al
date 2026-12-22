@@ -7,6 +7,9 @@ window.YY = {
   /* ---- Site ---- */
   siteName: "Zül Yükseliş Çalıştayı 2027",
   shortName: "ZÜLÇAL'27",
+  /* Sunucu fonksiyonları (mail, ziyaret, başvuru no) Vercel'de çalışır; site GitHub Pages'te. */
+  apiBase: "https://zzzzzzzz-pi.vercel.app",
+
   siteUrl: "https://www.zulcal.online", // Kendi alan adını bağlarsan değiştir (tools/build.py → SITE ile aynı olmalı)
 
   /* Başvurular Firebase Firestore'a ("applications" koleksiyonu) kaydedilir.

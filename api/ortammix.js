@@ -141,6 +141,15 @@ async function status(appId, token) {
 }
 
 module.exports = async (req, res) => {
+  // GitHub Pages (www.zulcal.online) bu fonksiyonları Vercel'den çağırır: CORS
+  const ORIGIN = req.headers.origin || "";
+  if (/^https:\/\/(www\.)?zulcal\.online$|^https:\/\/[a-z0-9-]+\.vercel\.app$|^http:\/\/localhost(:\d+)?$/.test(ORIGIN)) {
+    res.setHeader("Access-Control-Allow-Origin", ORIGIN); res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader("Access-Control-Max-Age", "86400");
+  }
+  if (req.method === "OPTIONS") { res.status(204).end(); return; }
   res.setHeader("Cache-Control", "no-store");
   try {
     if (req.method === "GET") { res.status(200).json({ enabled: enabledTypes().length > 0, types: enabledTypes() }); return; }

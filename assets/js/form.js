@@ -409,14 +409,14 @@
   /* OrtamMix: Vercel fonksiyonu açıksa başvuruyu arka planda iletir (anahtar sunucuda). Hata başvuruyu etkilemez; yetkili panelden tekrar gönderebilir. */
   var omxInfo = null;
   function omxEnabled() {
-    if (!omxInfo) omxInfo = fetch("/api/ortammix", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { enabled: false }; }).catch(function () { return { enabled: false }; });
+    if (!omxInfo) omxInfo = fetch(((window.YY && YY.apiBase) || "") + "/api/ortammix", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { enabled: false }; }).catch(function () { return { enabled: false }; });
     return omxInfo;
   }
   function sendOrtamMix(u, appId) {
     omxEnabled().then(function (i) {
       if (!i.enabled || (i.types || []).indexOf(kind) < 0) return;
       return u.getIdToken().then(function (t) {
-        return fetch("/api/ortammix", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: "submit", appId: appId }), keepalive: true });
+        return fetch(((window.YY && YY.apiBase) || "") + "/api/ortammix", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: "submit", appId: appId }), keepalive: true });
       });
     }).catch(function () {});
   }

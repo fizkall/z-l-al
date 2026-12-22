@@ -382,7 +382,7 @@
     var sid = "", isNew = false;
     try { sid = sessionStorage.getItem("yy-sid") || ""; if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sessionStorage.setItem("yy-sid", sid); isNew = true; } } catch (e) {}
     try {
-      fetch("/api/hit", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      fetch(((window.YY && YY.apiBase) || "") + "/api/hit", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: JSON.stringify({ p: location.pathname + location.search, r: isNew ? document.referrer : location.origin, s: sid, n: isNew }) }).catch(function () {});
     } catch (e) {}
   }

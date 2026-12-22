@@ -592,7 +592,7 @@
   function mailApi(body) {
     if (demo) return Promise.reject({ code: "DEMO" });
     return F.auth.currentUser.getIdToken().then(function (t) {
-      return fetch("/api/mail", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(body) });
+      return fetch(((window.YY && YY.apiBase) || "") + "/api/mail", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(body) });
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw d; return d; }); });
   }
   var MAIL_ERR = { SUPER_ONLY: "Toplu maili yalnızca süper yetkili gönderebilir.", NOT_CONFIGURED: "Mail kutusu henüz bağlanmadı (Vercel'e MAIL_USER ve MAIL_PASS eklenmeli).", MAIL_LOGIN_FAILED: "Mail sunucusuna giriş yapılamadı; şifreyi kontrol et.",
