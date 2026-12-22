@@ -1,7 +1,7 @@
 /* Zül Yükseliş Çalıştayı — service worker
    Strateji: aynı alan adındaki her şey için önce ağ, ağ yoksa önbellek.
    Firebase / Google istekleri hiç önbelleğe alınmaz. */
-const CACHE = "zulcal27-v15";
+const CACHE = "zulcal27-v16";
 // Uygulama kabuğu: internet yokken de açılabilmesi gereken sayfalar ve dosyalar
 const CORE = ["/", "/index.html", "/komiteler.html", "/ekip-basvuru.html", "/agac.html", "/assets/js/agac.js", "/kimlik.html", "/panel.html", "/ekip.html", "/404.html",
   "/assets/css/style.css", "/assets/css/fonts.css",

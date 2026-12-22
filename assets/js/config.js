@@ -7,8 +7,11 @@ window.YY = {
   /* ---- Site ---- */
   siteName: "Zül Yükseliş Çalıştayı 2027",
   shortName: "ZÜLÇAL'27",
-  /* Sunucu fonksiyonları (mail, ziyaret, başvuru no) Vercel'de çalışır; site GitHub Pages'te. */
-  apiBase: "https://zzzzzzzz-pi.vercel.app",
+  /* Sunucu fonksiyonları (api/: mail kutusu, ziyaret sayacı, OrtamMix).
+     Site GitHub Pages'te olduğu için kapalı: mailApi false → panel Mail sekmesi webmail'e yönlendirir.
+     Fonksiyonlar başka bir sunucuya taşınırsa apiBase'e o adresi yaz, mailApi'yi true yap. */
+  apiBase: "",
+  mailApi: false,
 
   siteUrl: "https://www.zulcal.online", // Kendi alan adını bağlarsan değiştir (tools/build.py → SITE ile aynı olmalı)
 

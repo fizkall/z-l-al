@@ -637,6 +637,12 @@
   var ATTACH_NAME = {};
   function mailDate(iso) { var d = new Date(iso); return isNaN(d) ? "" : dt(d.getTime()); }
   VIEWS.mail = function (el) {
+    if (C.mailApi === false) {   // sunucu fonksiyonu yok (GitHub Pages): webmail'e yönlendir
+      el.innerHTML = '<div class="eg"><h1>Mail</h1><p class="eg-intro">Site şu an GitHub Pages üzerinde çalıştığı için panel içi mail kutusu kapalı. Kurumsal kutuyu webmail üzerinden kullan:</p>' +
+        '<p><b>Adres:</b> info@zulcal.online</p><p style="margin:14px 0"><a class="btn" href="https://mail.hostinger.com" target="_blank" rel="noopener">Webmail\'i aç →</a></p>' +
+        '<p class="muted">Şifreyi GK\'dan al. Resmi yazışmalarda imzaya “Zül Yükseliş Çalıştayı · www.zulcal.online” eklemeyi unutma.</p></div>';
+      return;
+    }
     if (!MS.list && !MS.busy && !MS.err) { setTimeout(mailLoad, 0); }
     var head = '<div class="mx-top p-keep"><div class="mx-tabs"><button class="' + (MS.box === "inbox" ? "on" : "") + '" data-box="inbox">Gelen</button><button class="' + (MS.box === "sent" ? "on" : "") + '" data-box="sent">Gönderilen</button></div>' +
       '<div class="mx-acts"><button class="btn sm ghost" id="mx-ref">Yenile</button><button class="btn sm" id="mx-new">Yeni mail</button></div></div>' +
