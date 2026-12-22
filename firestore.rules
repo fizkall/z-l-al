@@ -26,7 +26,7 @@ service cloud.firestore {
     function perms() { return hasRole() ? get(rolePath()).data.get('perms', []) : []; }
     function can(p) { return role() == 'YETKILI' && perms().hasAny([p]); }
     function isStaff() { return isGK() || role() in ['KAPTAN', 'GUVENLIK', 'IKRAM', 'YETKILI']; }
-    function isSecurity() { return isGK() || role() == 'GUVENLIK' || (isKaptan() && dept() == 'Saha & Güvenlik') || can('giris') || can('telsiz'); }
+    function isSecurity() { return isGK() || role() == 'GUVENLIK' || (isKaptan() && dept() in ['Saha', 'Güvenlik']) || can('giris') || can('telsiz'); }
     function isCatering() { return isGK() || role() == 'IKRAM' || (isKaptan() && dept() == 'İkram') || can('ikram'); }
     function isMedia() { return isGK() || (isKaptan() && dept() == 'Press') || can('foto'); }
     // Departman yetkilisine verilebilecek izinler (config.js → deptPerms ile aynı)
@@ -34,10 +34,10 @@ service cloud.firestore {
       return {
         'Akademi': ['basvuru'], 'Delegasyon': ['basvuru'], 'Organizasyon': ['basvuru'], 'Halkla İlişkiler (PR)': ['basvuru'],
         'Finans': ['basvuru'], 'İnsan Kaynakları': ['basvuru'], 'IT': ['basvuru'],
-        'Saha & Güvenlik': ['basvuru', 'giris', 'telsiz'], 'İkram': ['ikram'], 'Press': ['basvuru', 'foto']
+        'Saha': ['basvuru', 'telsiz'], 'Güvenlik': ['basvuru', 'giris', 'telsiz'], 'İkram': ['ikram'], 'Press': ['basvuru', 'foto']
       }.get(d, []).concat(['katilimci']);
     }
-    function teamDepts() { return ['Organizasyon', 'Saha & Güvenlik', 'Halkla İlişkiler (PR)', 'Press', 'Finans', 'İnsan Kaynakları', 'IT']; }
+    function teamDepts() { return ['Organizasyon', 'Saha', 'Güvenlik', 'Halkla İlişkiler (PR)', 'Press', 'Finans', 'İnsan Kaynakları', 'IT']; }
 
     // ---------- Ayarlar ----------
     function settingsPath() { return /databases/$(database)/documents/settings/event; }
@@ -72,14 +72,14 @@ service cloud.firestore {
     match /applications/{appId} {
       function ownId() { return signedIn() && appId in ['moderator_' + request.auth.uid, 'akas_' + request.auth.uid, 'delege_' + request.auth.uid, 'ekip_' + request.auth.uid]; }
       // Akademi başkanı/yetkilisi Delegasyon başvurularını da görür
-      function seeDepts() { return dept() == 'Akademi' ? ['Akademi', 'Delegasyon'] : [dept()]; }
+      function seeDepts() { return dept() == 'Akademi' ? ['Akademi', 'Delegasyon'] : dept() in ['Saha', 'Güvenlik'] ? [dept(), 'Saha & Güvenlik'] : [dept()]; }
       function myDeptApp() { return (isKaptan() || can('basvuru')) && resource.data.dept in seeDepts(); }
       allow get: if ownId() || isGK() || myDeptApp();
       allow list: if isGK() || myDeptApp();
       allow create: if verified() && !banned()
         && appId == request.resource.data.type + '_' + request.auth.uid
         && onlyKeys(['ref','type','dept','committee','name','email','phone','uid','provider','code','rows','status','score','note','createdAt'])
-        && request.resource.data.type in ['moderator', 'akas', 'delege', 'ekip']
+        && request.resource.data.type in ['moderator', 'akas', 'ekip']
         && appOpen(request.resource.data.type)
         && (request.resource.data.type == 'ekip'
               ? request.resource.data.dept in teamDepts()
@@ -121,7 +121,7 @@ service cloud.firestore {
       function ownApp() { return signedIn() && appId.matches('^(moderator|akas|delege|ekip)_' + request.auth.uid + '$'); }
       function staffApp() {
         return isGK() || ((isKaptan() || can('basvuru'))
-          && appData().dept in (dept() == 'Akademi' ? ['Akademi', 'Delegasyon'] : [dept()]));
+          && appData().dept in (dept() == 'Akademi' ? ['Akademi', 'Delegasyon'] : dept() in ['Saha', 'Güvenlik'] ? [dept(), 'Saha & Güvenlik'] : [dept()]));
       }
       allow get: if ownApp() || staffApp();
       allow create: if (ownApp() || staffApp())

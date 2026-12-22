@@ -21,7 +21,7 @@
   // Departman kaptanı / yetkilisi yalnızca kendi departmanının başvurularını görür
   function itemDept(i) { return i.dept || (i.type === "delege" ? "Delegasyon" : i.type === "ekip" ? "" : "Akademi"); }
   // Akademi başkanı/yetkilisi Delegasyon başvurularını da görür
-  function seeDepts() { return !ctx.dept ? null : ctx.dept === "Akademi" ? ["Akademi", "Delegasyon"] : [ctx.dept]; }
+  function seeDepts() { return !ctx.dept ? null : ctx.dept === "Akademi" ? ["Akademi", "Delegasyon"] : (ctx.dept === "Saha" || ctx.dept === "Güvenlik") ? [ctx.dept, "Saha & Güvenlik"] : [ctx.dept]; }   // eski ortak departmandan gelen başvurular ikisine de görünür
   function sees(d) { var s = seeDepts(); return !s || s.indexOf(d) > -1; }
   function mine(items) { return ctx.dept ? items.filter(function (i) { return sees(itemDept(i)); }) : items; }
 

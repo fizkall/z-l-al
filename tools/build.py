@@ -85,7 +85,7 @@ def footer(root=""):
       <a href="{root}index.html#vizyon">Vizyon & Misyon</a><a href="{root}komiteler.html" data-show="committees">Komiteler</a><a href="{root}ekip.html">Ekip & Takvim</a><a href="{root}fotograflar.html">Fotoğraflar</a><a href="{root}index.html#sss">SSS</a><a href="{root}index.html#iletisim">İletişim</a>
     </nav>
     <nav aria-label="Hesap"><h3>Hesap</h3>
-      <a href="{root}kimlik.html">Dijital kimliğim</a><a href="{root}delege.html" data-app-link="delege">Delege başvurusu</a><a href="{root}agac.html">Noel Ağacı</a><a href="#" class="install-open">Uygulama olarak ekle</a>
+      <a href="{root}kimlik.html">Dijital kimliğim</a><a href="{root}agac.html">Noel Ağacı</a><a href="#" class="install-open">Uygulama olarak ekle</a>
     </nav>
     <nav aria-label="Yasal"><h3>Yasal</h3>
       <a href="{root}gizlilik.html">Gizlilik Politikası & KVKK</a><a href="{root}kosullar.html">Kullanım Koşulları</a><a href="{root}sorumluluk.html">Bumper Media Sorumluluk Sınırı</a><a href="#" onclick="YYresetCookies();return false;">Çerez Ayarları</a>
@@ -122,7 +122,6 @@ index_body = f"""<main id="main">
     <p class="z-sub">Yeni nesil bir çalıştay kültürü · <b>2027</b></p>
     <div class="cta-row">
       <a class="btn big" href="ekip-basvuru.html" data-track="hero_ekip">Ekibe katıl <span class="arrow">→</span></a>
-      <a class="btn big" href="delege.html" data-track="hero_delege" data-app="delege" hidden>Delege ol <span class="arrow">→</span></a>
       <a class="btn ghost big" href="#vizyon" data-track="hero_vizyon">Bizi tanı</a>
     </div>
     <div class="countdown" id="countdown" aria-live="polite"></div>
@@ -186,8 +185,7 @@ index_body = f"""<main id="main">
     </div>
     <div class="dept-grid" id="dept-grid"></div>
     <div class="recruit-cta reveal"><a class="btn recruit-btn" href="ekip-basvuru.html" data-track="recruit_ekip">Ekip başvurusu <span class="arrow">→</span></a>
-      <p class="muted">Organizasyon, Saha & Güvenlik, PR, Press, Finans, İnsan Kaynakları, IT: departmanını formun içinde seçersin.</p></div>
-    <p class="recruit-foot reveal" data-app="delege" hidden>Delege olarak katılmak mı istiyorsun? <a href="delege.html" data-track="recruit_delege">Delege başvurusu →</a></p>
+      <p class="muted">Organizasyon, Saha, Güvenlik, PR, Press, Finans, İnsan Kaynakları, IT: departmanını formun içinde seçersin.</p></div>
   </div>
 </section>
 
@@ -204,7 +202,7 @@ index_body = f"""<main id="main">
     <p class="eyebrow reveal">SSS</p>
     <h2 id="sss-title" class="reveal">Sık sorulanlar</h2>
     <div class="faq reveal">
-      <details><summary>Hangi departmanlara başvurabilirim?</summary><p>Organizasyon, Saha & Güvenlik, Halkla İlişkiler (PR), Press, Finans, İnsan Kaynakları ve IT. Her departman için ayrı başvuru yapabilirsin; değerlendirme departman bazında yapılır. Akademi (moderatör, AKAS) başvuruları komiteler açıklanınca açılacak.</p></details>
+      <details><summary>Hangi departmanlara başvurabilirim?</summary><p>Organizasyon, Saha, Güvenlik, Halkla İlişkiler (PR), Press, Finans, İnsan Kaynakları ve IT. Her departman için ayrı başvuru yapabilirsin; değerlendirme departman bazında yapılır.</p></details>
       <details><summary>Daha önce hiç bir ekipte görev almadım, başvurabilir miyim?</summary><p>Elbette. Deneyim avantajdır ama motivasyonun ve sorulara verdiğin yanıtlar daha çok önem taşır.</p></details>
       <details><summary>Yanıtlarımda kaynak ya da yapay zekâ kullanabilir miyim?</summary><p>Kaynak kullanabilirsin. Ancak yanıtların kendi cümlelerin olmalı; kopyala-yapıştır ya da tamamen yapay zekâ ile üretilmiş metinler değerlendirme dışı kalır.</p></details>
       <details><summary>Formu yarıda bırakırsam ne olur?</summary><p>Yazdıkların aynı cihaz ve tarayıcıda otomatik olarak taslak olarak saklanır. Sayfaya geri döndüğünde kaldığın yerden devam edebilirsin.</p></details>
@@ -227,7 +225,7 @@ index_body = f"""<main id="main">
 """
 index_extra_js = ""
 page("index.html", f"{NAME} · Ekip Başvuruları Açıldı",
-     "Zül Yükseliş Çalıştayı 2027 ekip başvuruları açıldı: Akademi (moderatör, AKAS), Organizasyon, Saha & Güvenlik, PR, Press, Finans, İnsan Kaynakları ve IT departmanları.",
+     "Zül Yükseliş Çalıştayı 2027 ekip başvuruları açıldı: Akademi (moderatör, AKAS), Organizasyon, Saha, Güvenlik, PR, Press, Finans, İnsan Kaynakları ve IT departmanları.",
      index_body, cls="page-home", scripts_extra=index_extra_js,
      head_extra=f'<script type="application/ld+json">{json.dumps(JSONLD, ensure_ascii=False)}</script>')
 
@@ -256,21 +254,9 @@ def form_page(path, kind, title, h1, lead, desc, eyebrow="Akademi Başvurusu · 
 <div class="sending" role="status" aria-live="assertive"><div><div class="loader-mark"></div><p style="margin-top:20px;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--mist)">Başvurun gönderiliyor…</p><p class="muted" style="font-size:.85rem">Lütfen sayfayı kapatma.</p></div></div>"""
     page(path, title, desc, body, cls="page-form", active="akademi", scripts_extra='\n<script src="assets/js/yycode.js"></script>\n<script src="assets/js/fb.js"></script>\n<script src="assets/js/auth.js"></script>\n<script src="assets/js/form.js"></script>')
 
-form_page("moderator.html", "moderator", f"Moderatör Başvurusu · {NAME}", "Moderatör <em style='font-weight:400'>Başvurusu</em>",
-          "Dört adım, yaklaşık 30–45 dakika. Seçtiğin komiteye özel soruları yanıtlayacaksın; yazdıkların otomatik olarak taslak kaydedilir.",
-          "Zül Yükseliş Çalıştayı 2027 moderatör başvuru formu: komite seçimi, deneyim ve seçtiğin komiteye özel vaka soruları.")
-form_page("akas.html", "akas", f"AKAS Başvurusu · {NAME}", "AKAS <em style='font-weight:400'>Başvurusu</em>",
-          "Akademik asistan olmak için motivasyonun yeterli. Deneyimin varsa bir rapor örneğini de görmek isteriz. Yaklaşık 15 dakika.",
-          "Zül Yükseliş Çalıştayı 2027 akademik asistan (AKAS) başvuru formu: iletişim bilgileri, motivasyon mektubu ve rapor örneği.")
-
-form_page("delege.html", "delege", f"Delege Başvurusu · {NAME}", "Delege <em style='font-weight:400'>Başvurusu</em>",
-          "Komiteni seç, kendini kısaca anlat. Başvurun tamamlanınca 8 haneli Zül kodun ve dijital kimliğin hazır olur. Yaklaşık 10 dakika.",
-          "Zül Yükseliş Çalıştayı 2027 delege başvuru formu: komite tercihi ve kısa tanıtım.",
-          eyebrow="Delege Başvurusu · 2027")
-
 form_page("ekip-basvuru.html", "ekip", f"Ekip Başvurusu · {NAME}", "Ekip <em style='font-weight:400'>Başvurusu</em>",
           "Ekibimize katıl: departmanını seç, deneyimlerini ve motivasyonunu anlat. Yaklaşık 10 dakika; yazdıkların otomatik taslak kaydedilir.",
-          "Zül Yükseliş Çalıştayı 2027 ekip alımı: Organizasyon, Saha & Güvenlik, Halkla İlişkiler (PR), Press, Finans, İnsan Kaynakları ve IT departmanları.",
+          "Zül Yükseliş Çalıştayı 2027 ekip alımı: Organizasyon, Saha, Güvenlik, Halkla İlişkiler (PR), Press, Finans, İnsan Kaynakları ve IT departmanları.",
           eyebrow="Ekip Başvurusu · 2027")
 
 # ---------------- komiteler ----------------
@@ -278,7 +264,7 @@ kom_body = """<main id="main">
 """ + KOMSEC.replace('<section class="section dark" id="komiteler"', '<section class="section dark kom-page" id="komiteler"').replace('<h2 id="kom-title"', '<h1 id="kom-title"').replace('</span> komite</h2>', '</span> komite</h1>') + """
 <section class="section dark" aria-label="Başvuru"><div class="wrap" style="text-align:center">
   <p class="intro reveal" style="margin:0 auto 18px">Komitelerde görev almak istersen Akademi ekibine başvurabilirsin.</p>
-  <div class="cta-row" style="justify-content:center"><a class="btn" href="ekip-basvuru.html">Ekip başvurusu <span class="arrow">→</span></a><a class="btn ghost" href="delege.html" data-app="delege" hidden>Delege başvurusu</a></div>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="ekip-basvuru.html">Ekip başvurusu <span class="arrow">→</span></a></div>
 </div></section>
 </main>"""
 page("komiteler.html", f"Komiteler · {NAME}", "Zül Yükseliş Çalıştayı 2027 komiteleri ve konuları.", kom_body, cls="page-home page-kom", active="komiteler")
@@ -297,7 +283,7 @@ thanks = """<main id="main" class="center-page">
     <div class="ref" id="ref" hidden></div>
     <div class="thanks-code" id="thanks-code" hidden><div class="tc-svg"></div><p><b>Zül kodun hazır.</b> Alana girişte, su ve yemek dağıtımında bu kodu okutacaksın.</p><a class="btn" href="kimlik.html">Dijital kimliğimi aç</a></div>
     <p class="muted" id="demo-note" hidden style="font-size:.85rem">Not: Site önizleme modunda olduğu için bu başvuru yalnızca bu tarayıcıda saklandı.</p>
-    <div class="cta-row"><a class="btn" href="index.html">Ana sayfaya dön</a><a class="btn ghost" id="other" href="akas.html">AKAS'a da başvur</a></div>
+    <div class="cta-row"><a class="btn" href="index.html">Ana sayfaya dön</a><a class="btn ghost" id="other" href="kimlik.html">Dijital kimliğim</a></div>
   </div>
 </main>
 <script>
@@ -319,7 +305,7 @@ nf = """<main id="main" class="center-page">
     <div class="big-code" aria-hidden="true">404</div>
     <h1>Bu sayfa bulutların arasında kayboldu.</h1>
     <p>Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir. Ama karanlığın içinde her zaman bir nokta ışık vardır.</p>
-    <div class="cta-row"><a class="btn" href="/">Ana sayfaya dön</a><a class="btn ghost" href="/moderator.html">Başvuru formları</a></div>
+    <div class="cta-row"><a class="btn" href="/">Ana sayfaya dön</a><a class="btn ghost" href="/ekip-basvuru.html">Ekip başvurusu</a></div>
   </div>
 </main>"""
 page("404.html", f"Sayfa bulunamadı · {NAME}", "Aradığın sayfa bulunamadı.", nf, root="/", noindex=True)
@@ -470,7 +456,7 @@ page("ekip.html", f"Ekip & Takvim · {NAME}", "Zül Yükseliş Çalıştayı 202
 
 # ---------------- robots, sitemap, manifest ----------------
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tesekkurler.html\nDisallow: /404.html\nDisallow: /admin.html\nDisallow: /panel.html\nDisallow: /kimlik.html\nDisallow: /basvur/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-urls = [("", "1.0", "weekly"), ("moderator.html", "0.9", "weekly"), ("akas.html", "0.9", "weekly"), ("delege.html", "0.9", "weekly"), ("komiteler.html", "0.9", "weekly"), ("agac.html", "0.7", "weekly"), ("ekip-basvuru.html", "0.8", "weekly"), ("ekip.html", "0.6", "weekly"), ("fotograflar.html", "0.5", "weekly"), ("gizlilik.html", "0.3", "yearly"), ("kosullar.html", "0.3", "yearly"), ("sorumluluk.html", "0.3", "yearly")]
+urls = [("", "1.0", "weekly"), ("komiteler.html", "0.9", "weekly"), ("agac.html", "0.7", "weekly"), ("ekip-basvuru.html", "0.8", "weekly"), ("ekip.html", "0.6", "weekly"), ("fotograflar.html", "0.5", "weekly"), ("gizlilik.html", "0.3", "yearly"), ("kosullar.html", "0.3", "yearly"), ("sorumluluk.html", "0.3", "yearly")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u, p, f in urls) + "</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
@@ -485,7 +471,7 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
     {"src": "/assets/img/icon-maskable-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
     {"src": "/assets/img/icon-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
   "shortcuts": [
-    {"name": "Moderatör Başvurusu", "short_name": "Moderatör", "url": "/moderator.html?source=app", "icons": [{"src": "/assets/img/icon-192-v2.png", "sizes": "192x192"}]},
+    {"name": "Ekip Başvurusu", "short_name": "Başvuru", "url": "/ekip-basvuru.html?source=app", "icons": [{"src": "/assets/img/icon-192-v2.png", "sizes": "192x192"}]},
     {"name": "Dijital Kimliğim", "short_name": "Kimliğim", "url": "/kimlik.html?source=app", "icons": [{"src": "/assets/img/icon-192-v2.png", "sizes": "192x192"}]},
     {"name": "Yetkili Paneli", "short_name": "Panel", "url": "/panel.html?source=app", "icons": [{"src": "/assets/img/icon-192-v2.png", "sizes": "192x192"}]}]
 }, ensure_ascii=False, indent=2), encoding="utf-8")

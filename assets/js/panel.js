@@ -43,7 +43,7 @@
   function isYetkili() { return R().role === "YETKILI"; }
   function can(p) { return isYetkili() && (R().perms || []).indexOf(p) > -1; }
   function isSup() { return !!me && ((A.superAdmins || []).map(lower).indexOf(lower(me.email)) > -1 || (demo && me.email === "onizleme@ornek.com")); }
-  function isSecurity() { return isGK() || R().role === "GUVENLIK" || (isKaptan() && R().dept === "Saha & Güvenlik") || can("giris") || can("telsiz"); }
+  function isSecurity() { return isGK() || R().role === "GUVENLIK" || (isKaptan() && (R().dept === "Saha" || R().dept === "Güvenlik")) || can("giris") || can("telsiz"); }
   function isCatering() { return isGK() || R().role === "IKRAM" || (isKaptan() && R().dept === "İkram") || can("ikram"); }
   function isMedia() { return isGK() || (isKaptan() && R().dept === "Press") || can("foto"); }
   function canApps() { return isGK() || ((isKaptan() || can("basvuru")) && R().dept && R().dept !== "Genel Koordinasyon"); }
@@ -257,8 +257,11 @@
   var seeded = false;
   function seedRoles() {
     if (seeded || demo || !isSup() || !(C.seedRoles || []).length) return; seeded = true;
-    var have = {}; D.roles.forEach(function (r) { have[lower(r.id)] = 1; });
+    var have = {}; D.roles.forEach(function (r) { have[lower(r.id)] = r; });
     var add = C.seedRoles.filter(function (r) { return !have[lower(r.email)]; });
+    // Saha & Güvenlik ayrıldı: eski ortak departmandaki kayıtlı başkanları listedeki yeni departmana taşı
+    var move = C.seedRoles.filter(function (r) { var h = have[lower(r.email)]; return h && h.dept === "Saha & Güvenlik" && r.dept !== h.dept; });
+    move.forEach(function (r) { DB.set("roles", lower(r.email), { dept: r.dept, updatedAt: DB.now() }, true).catch(fail); });
     Promise.all(add.map(function (r) {
       return DB.set("roles", lower(r.email), { role: r.role, dept: r.dept, name: r.name, task: r.task || "", by: me.email, updatedAt: DB.now(), perms: [] }, false);
     })).then(function () { if (add.length) toast(add.length + " yetkili eklendi (ilk liste)."); }).catch(fail);
@@ -1036,12 +1039,12 @@
         (pl ? " · " + esc(pl) : (r.role === "YETKILI" ? " · izin yok" : "")) + (r.task ? " · " + esc(r.task) : "") + '</small></div>' +
         (mine ? '<button class="a-link" data-redit="' + esc(r.id) + '">Düzenle</button><button class="a-link" data-rdel="' + esc(r.id) + '" aria-label="Kaldır">×</button>' : '') + '</li>';
     }
-    // Departman + görev: Başkan (KAPTAN) / Ekip üyesi (YETKILI); Saha & Güvenlik'te Güvenlik görevlisi, İkram'da İkram personeli
+    // Departman + görev: Başkan (KAPTAN) / Ekip üyesi (YETKILI); Güvenlik'te Güvenlik görevlisi, İkram'da İkram personeli
     function roleOpts(d) {
       if (!gk) return [["YETKILI", "Ekip üyesi"]];
       if (d === "Genel Koordinasyon") return [["GK", "Genel koordinatör"]];
       var o = [["KAPTAN", "Başkan"], ["YETKILI", "Ekip üyesi"]];
-      if (d === "Saha & Güvenlik") o.push(["GUVENLIK", "Güvenlik görevlisi"]);
+      if (d === "Güvenlik") o.push(["GUVENLIK", "Güvenlik görevlisi"]);
       if (d === "İkram") o.push(["IKRAM", "İkram personeli"]);
       return o;
     }

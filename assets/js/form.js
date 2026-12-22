@@ -118,7 +118,7 @@
         : f.type === "department" ? (C.teamDepartments || []).map(function (d) { return { v: d.id, b: d.name }; })
         : f.options.map(function (o) { return { v: o, b: o }; });
       var t = f.type === "multi" ? "checkbox" : "radio";
-      var akaCard = f.type === "department" ? '<div class="choice choice-aka"><span class="box"><b>Akademi</b><small>Komiteleri yöneten ekip. Rolünü seç:</small><span class="aka-links"><a class="btn sm" href="moderator.html">Moderatör →</a><a class="btn sm ghost" href="akas.html">AKAS →</a></span></span></div>' : "";
+      var akaCard = "";   // Akademi (moderatör/AKAS) formları kaldırıldı
       inner = '<div class="choice-grid" role="' + (t === "radio" ? "radiogroup" : "group") + '">' + akaCard + opts.map(function (o, i) {
         return '<label class="choice' + (o.s ? "" : " inline") + '"><input type="' + t + '" name="' + f.id + '" value="' + esc(o.v) + '"' + (i === 0 && f.required ? ' aria-required="true"' : '') + '><span class="box"><b' + (o.s ? "" : ' style="font-family:var(--sans);font-size:.95rem;font-weight:500"') + '>' + esc(o.b) + '</b>' + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + (o.more ? '<a class="choice-more" href="' + o.more + '" target="_blank" rel="noopener">Detaylar ↗</a>' : '') + '</span></label>';
       }).join("") + '</div>';

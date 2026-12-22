@@ -46,9 +46,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Moderatör Başvurusu",
-      "short_name": "Moderatör",
-      "url": "/moderator.html?source=app",
+      "name": "Ekip Başvurusu",
+      "short_name": "Başvuru",
+      "url": "/ekip-basvuru.html?source=app",
       "icons": [
         {
           "src": "/assets/img/icon-192-v2.png",

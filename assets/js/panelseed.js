@@ -28,19 +28,19 @@ window.YYPanelSeed = function () {
   for (var j = 0; j < 9; j++) { var nm = first[(j + 5) % first.length] + " " + last[(j * 3) % last.length]; d.users["v" + j] = { uid: "v" + j, name: nm, email: "kayit" + j + "@ornek.com", provider: "google.com", createdAt: now - j * 3 * H, lastLogin: now - j * H, page: "/ekip-basvuru.html" }; }
   d.entries.dup1 = { uid: "u103", code: d.participants.u103.code, name: d.participants.u103.name, dir: "in", dup: true, at: now - 6 * 60000, by: "guvenlik@ornek.com" };
   var team = [["Ada Yalçın", "Genel Koordinatör", "Genel Koordinasyon", true, "03-14"], ["Barış Tunç", "Akademi Başkanı", "Akademi", true, ""], ["Cemre Aslan", "Delegasyon Başkanı", "Delegasyon", true, ""],
-    ["Doruk Er", "Saha & Güvenlik Kaptanı", "Saha & Güvenlik", true, ""], ["Eylül Sezer", "İkram Kaptanı", "İkram", true, ""], ["Fırat Uçar", "Press Başkanı", "Press", true, ""],
-    ["Gizem Ateş", "Organizasyon Başkanı", "Organizasyon", true, ""], ["Kaan Işık", "IT Başkanı", "IT", true, ""], ["Harun Pek", "Saha & Güvenlik", "Saha & Güvenlik", false, ""], ["Irmak Su", "İkram", "İkram", false, ""]];
+    ["Doruk Er", "Güvenlik Başkanı", "Güvenlik", true, ""], ["Eylül Sezer", "İkram Kaptanı", "İkram", true, ""], ["Fırat Uçar", "Press Başkanı", "Press", true, ""],
+    ["Gizem Ateş", "Organizasyon Başkanı", "Organizasyon", true, ""], ["Kaan Işık", "IT Başkanı", "IT", true, ""], ["Harun Pek", "Güvenlik", "Güvenlik", false, ""], ["Irmak Su", "İkram", "İkram", false, ""]];
   team.forEach(function (x, i) { var bd = x[4]; if (i === 1 || i === 6) { var t = new Date(now + (i === 1 ? 3 : 20) * 864e5); bd = String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); } d.team["t" + i] = { name: x[0], title: x[1], dept: x[2], head: x[3], birthday: bd, at: now }; });
-  d.roles["guvenlik@ornek.com"] = { role: "GUVENLIK", dept: "Saha & Güvenlik", name: "Harun Pek", task: "Ana kapı · 09:00–13:00" };
+  d.roles["guvenlik@ornek.com"] = { role: "GUVENLIK", dept: "Güvenlik", name: "Harun Pek", task: "Ana kapı · 09:00–13:00" };
   d.roles["ikram@ornek.com"] = { role: "IKRAM", dept: "İkram", name: "Irmak Su", task: "Su standı" };
-  d.roles["kapi2@ornek.com"] = { role: "YETKILI", dept: "Saha & Güvenlik", name: "Selin Kaya", perms: ["giris", "telsiz"], task: "Yan kapı" };
+  d.roles["kapi2@ornek.com"] = { role: "YETKILI", dept: "Güvenlik", name: "Selin Kaya", perms: ["giris", "telsiz"], task: "Yan kapı" };
   d.roles["it.destek@ornek.com"] = { role: "YETKILI", dept: "IT", name: "Mert Ak", perms: ["basvuru"] };
   d.roles["akademi@ornek.com"] = { role: "KAPTAN", dept: "Akademi", name: "Barış Tunç" };
-  d.incidents.i1 = { title: "Ana kapıda yoğunluk", location: "Ana kapı", severity: "Yüksek", dept: "Saha & Güvenlik", desc: "Giriş sırası uzadı, ikinci okuyucu lazım.", status: "Açık", by: "guvenlik@ornek.com", byName: "Harun Pek", at: now - 12 * 60000, log: [] };
+  d.incidents.i1 = { title: "Ana kapıda yoğunluk", location: "Ana kapı", severity: "Yüksek", dept: "Güvenlik", desc: "Giriş sırası uzadı, ikinci okuyucu lazım.", status: "Açık", by: "guvenlik@ornek.com", byName: "Harun Pek", at: now - 12 * 60000, log: [] };
   d.incidents.i2 = { title: "B salonunda projeksiyon çalışmıyor", location: "B salonu", severity: "Orta", dept: "Organizasyon", desc: "", status: "İnceleniyor", by: "akademi@ornek.com", byName: "Barış Tunç", at: now - 50 * 60000, log: [{ s: "İnceleniyor", by: "Ada Yalçın", at: now - 40 * 60000 }] };
-  d.incidents.i3 = { title: "Kayıp telefon", location: "Kantin", severity: "Düşük", dept: "Saha & Güvenlik", desc: "Siyah kılıflı telefon güvenliğe teslim edildi.", status: "Çözüldü", by: "guvenlik@ornek.com", byName: "Harun Pek", at: now - 3 * H, log: [{ s: "Çözüldü", by: "Doruk Er", at: now - 2 * H }] };
+  d.incidents.i3 = { title: "Kayıp telefon", location: "Kantin", severity: "Düşük", dept: "Güvenlik", desc: "Siyah kılıflı telefon güvenliğe teslim edildi.", status: "Çözüldü", by: "guvenlik@ornek.com", byName: "Harun Pek", at: now - 3 * H, log: [{ s: "Çözüldü", by: "Doruk Er", at: now - 2 * H }] };
   [["Harun Pek", "guvenlik@ornek.com", "Ana kapı açıldı, akış normal.", false, 70], ["Doruk Er", "doruk@ornek.com", "Arka kapıyı kapatıyoruz, herkes ana kapıdan.", false, 45], ["Harun Pek", "guvenlik@ornek.com", "Kapı yoğun, destek lazım", true, 14]].forEach(function (m, i) {
-    d.messages["m" + i] = { name: m[0], by: m[1], text: m[2], urgent: m[3], role: "GUVENLIK", dept: "Saha & Güvenlik", at: now - m[4] * 60000 };
+    d.messages["m" + i] = { name: m[0], by: m[1], text: m[2], urgent: m[3], role: "GUVENLIK", dept: "Güvenlik", at: now - m[4] * 60000 };
   });
   d.prizes.p1 = { uid: "u101", name: d.participants.u101.name, code: d.participants.u101.code, type: "epin", title: "Kitap e-pin", value: "YY27-EPIN-4F2K", at: now - H, by: "onizleme@ornek.com" };
   return d;

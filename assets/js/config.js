@@ -50,9 +50,9 @@ window.YY = {
 
     /* Etkinlik yeri — doldurulunca adres ve harita otomatik görünür */
     venue: {
-      name: "",     // DÜZENLE: ör. "X Lisesi Konferans Salonu"
+      name: "İstanbul Yeni Yüzyıl Üniversitesi",
       address: "",  // DÜZENLE: ör. "Göztepe Mah. Atatürk Cad. No:40, 34810 Beykoz / İstanbul"
-      mapQuery: ""  // İsteğe bağlı: haritada farklı bir arama gerekiyorsa (boşsa ad + adres kullanılır)
+      mapQuery: "İstanbul Yeni Yüzyıl Üniversitesi"  // İsteğe bağlı: haritada farklı bir arama gerekiyorsa (boşsa ad + adres kullanılır)
     },
 
     /* Sorumlular — telefon + WhatsApp butonuyla listelenir. İstediğin kadar ekle. */
@@ -75,10 +75,10 @@ window.YY = {
     { email: "6burduf@gmail.com",           name: "Sami Yusuf Aydemir",    role: "KAPTAN", dept: "Akademi" },
     { email: "zeynepmeryy5310@icloud.com",  name: "Zeynep Meryem Köseoğlu", role: "KAPTAN", dept: "Akademi" },
     { email: "niceozcann@gmail.com",        name: "Nice Özcan",            role: "KAPTAN", dept: "Organizasyon" },
-    { email: "selimalptekin3450@gmail.com", name: "Selim Alptekin",        role: "KAPTAN", dept: "Saha & Güvenlik" },
-    { email: "acarzulal0112@gmail.com",     name: "Elif Zülal Acar",       role: "KAPTAN", dept: "Saha & Güvenlik" },
-    { email: "ibrahimemirdemir1907@gmail.com", name: "İbrahim Emir Demir", role: "KAPTAN", dept: "Saha & Güvenlik", task: "Saha Başkanı" },
-    { email: "xoelifyilmaz@gmail.com",      name: "Elif Yılmaz",           role: "KAPTAN", dept: "Saha & Güvenlik" },
+    { email: "selimalptekin3450@gmail.com", name: "Selim Alptekin",        role: "KAPTAN", dept: "Güvenlik" },
+    { email: "acarzulal0112@gmail.com",     name: "Elif Zülal Acar",       role: "KAPTAN", dept: "Saha" },
+    { email: "ibrahimemirdemir1907@gmail.com", name: "İbrahim Emir Demir", role: "KAPTAN", dept: "Saha", task: "Saha Başkanı" },
+    { email: "xoelifyilmaz@gmail.com",      name: "Elif Yılmaz",           role: "KAPTAN", dept: "Güvenlik" },
     { email: "dazai6875@gmail.com",         name: "Hanzade Evcil",         role: "KAPTAN", dept: "Halkla İlişkiler (PR)" },
     { email: "zeynepkabatas53@icloud.com",  name: "Zeynep Feyza Kabataş",  role: "KAPTAN", dept: "Halkla İlişkiler (PR)" },
     { email: "pelinarmgn5@gmail.com",       name: "Pelin Armağan",         role: "KAPTAN", dept: "İnsan Kaynakları", task: "İnsan Kaynakları Başkanı" },
@@ -102,9 +102,9 @@ window.YY = {
   deptPerms: {
     "Akademi": ["basvuru"], "Delegasyon": ["basvuru"], "Organizasyon": ["basvuru"], "Halkla İlişkiler (PR)": ["basvuru"],
     "Finans": ["basvuru"], "İnsan Kaynakları": ["basvuru"], "IT": ["basvuru"],
-    "Saha & Güvenlik": ["basvuru", "giris", "telsiz"], "İkram": ["ikram"], "Press": ["basvuru", "foto"]
+    "Saha": ["basvuru", "telsiz"], "Güvenlik": ["basvuru", "giris", "telsiz"], "İkram": ["ikram"], "Press": ["basvuru", "foto"]
   },
-  departments: ["Genel Koordinasyon", "Akademi", "Delegasyon", "Organizasyon", "Saha & Güvenlik", "İkram", "Halkla İlişkiler (PR)", "Press", "Finans", "İnsan Kaynakları", "IT"],
+  departments: ["Genel Koordinasyon", "Akademi", "Delegasyon", "Organizasyon", "Saha", "Güvenlik", "İkram", "Halkla İlişkiler (PR)", "Press", "Finans", "İnsan Kaynakları", "IT"],
 
   /* ---- EKİP ALIMI: başvurulabilen departmanlar ----
      Aday ekip-basvuru.html'de departman seçer; o departmana özel sorular açılır.
@@ -119,8 +119,15 @@ window.YY = {
       ]
     },
     {
-      id: "saha-guvenlik", name: "Saha & Güvenlik", tag: "Giriş · alan düzeni · güvenlik",
-      desc: "Etkinlik günü giriş kontrolü, alan düzeni, katılımcı güvenliği ve saha iletişimi.",
+      id: "saha", name: "Saha", tag: "Alan düzeni · akış · lojistik",
+      desc: "Etkinlik günü salonların ve alanların düzeni, katılımcı yönlendirme, saha iletişimi ve anlık sorunların çözümü.",
+      questions: [
+        { id: "q1", type: "textarea", min: 100, max: 1500, label: "Oturum başlamak üzere ama salonda ses sistemi çalışmıyor ve katılımcılar koridorda bekliyor. İlk 10 dakikada neler yaparsın?" }
+      ]
+    },
+    {
+      id: "guvenlik", name: "Güvenlik", tag: "Giriş kontrolü · kod okutma · güvenlik",
+      desc: "Girişte kod okutma ve kimlik kontrolü, katılımcı güvenliği, kayıp eşya ve acil durumlarda koordinasyon.",
       questions: [
         { id: "q1", type: "textarea", min: 100, max: 1500, label: "Girişte kodu okunmayan ve listede adı görünmeyen bir katılımcı içeri girmek için ısrar ediyor. Nasıl davranırsın?" }
       ]

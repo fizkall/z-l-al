@@ -67,7 +67,7 @@
       sections: [
         { h: "1. Panelde ne görürsün?", steps: [
           "Özet, Başvurular (yalnızca kendi departmanın), Katılımcılar, Ekip & Takvim, Saha Bildirimleri (kendi departmanın), Yetkiler (kendi departmanın).",
-          "Departmana özel bölümler: Saha & Güvenlik başkanı → Giriş + Telsiz · İkram başkanı → Su & Yemek · Press başkanı → Fotoğraflar · Organizasyon ve Finans başkanları → Mail.",
+          "Departmana özel bölümler: Güvenlik başkanı → Giriş + Telsiz · Saha başkanı → Telsiz · İkram başkanı → Su & Yemek · Press başkanı → Fotoğraflar · Organizasyon ve Finans başkanları → Mail.",
           "Akademi başkanı Moderatör ve AKAS'ın yanında Delege başvurularını da görür."
         ], tip: "Bir bölüm görünmüyorsa GK'dan yetki iste; panelde olmayan bir bölümü göremezsin." },
         { h: "2. Başvuruları değerlendir", go: "basvuru", steps: [

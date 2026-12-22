@@ -320,8 +320,7 @@
   /* ---------- Ekip başvuruları: departman kartları (Akademi = Moderatör + AKAS) ---------- */
   function deptGrid() {
     var g = $("#dept-grid"); if (!g) return;
-    var aka = '<article class="dept dept-aka reveal"><p class="eyebrow">Moderatör · AKAS</p><h3>Akademi</h3><p>Komiteleri yöneten moderatörler ve onlarla çalışan akademik asistanlar (AKAS).</p>' +
-      '<div class="dept-actions"><a class="btn sm" href="moderator.html" data-app="moderator" data-track="dept_moderator">Moderatör →</a><a class="btn sm ghost" href="akas.html" data-app="akas" data-track="dept_akas">AKAS →</a></div></article>';
+    var aka = "";   // Akademi (moderatör/AKAS) formları kaldırıldı
     g.innerHTML = aka + (C.teamDepartments || []).map(function (d) {
       return '<a class="dept reveal" data-app="ekip" href="ekip-basvuru.html?departman=' + encodeURIComponent(d.id) + '" data-track="dept_' + esc(d.id) + '"><h3>' + esc(d.name) + '</h3><p>' + esc(d.desc) + '</p><span class="dept-go">Başvur <span aria-hidden="true">→</span></span></a>';
     }).join("");
